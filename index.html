@@ -811,8 +811,9 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           if (window.CrazyGames && window.CrazyGames.SDK && typeof window.CrazyGames.SDK.init === 'function') {
             await window.CrazyGames.SDK.init();
             const env = window.CrazyGames.SDK.environment;
-            const inIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
-            this.cgReady = env === 'crazygames' || (env === 'local' && inIframe);
+            const ref = (() => { try { return (document.referrer || '') + ' ' + Array.from(window.location.ancestorOrigins || []).join(' '); } catch (e) { return ''; } })();
+            const inCgFrame = /crazygames\.(com|dev)/i.test(ref);
+            this.cgReady = env === 'crazygames' || (env === 'local' && inCgFrame);
             if (this.cgReady) {
               this.syncAudioSettings();
               if (typeof window.CrazyGames.SDK.game?.addSettingsChangeListener === 'function') {
@@ -1284,7 +1285,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       modalCarTitle: 'CHOOSE YOUR CAR',
       tierStarter: 'STARTER', tierPrize: '🎁 PRIZE', tierAd: '✨ AD / STAGE 10', tierMythic: '👑 MYTHIC',
       pauseRestart: '🔄 RESTART STAGE', hudRestartTitle: 'Restart Stage',
-      posterCoins: (c) => `+${c} COINS 🪙`, posterStreak: (n) => `🔥 ${n} WIN STREAK`
+      posterCoins: (c) => `+${c} COINS 🪙`, posterStreak: (n) => `🔥 ${n} WIN STREAK`,
+      adUnavailable: 'Ad unavailable right now (check ad-blocker)'
     });
     Object.assign(I18N.zh, {
       driverLabel: (n, lv) => `👤 ${n} [Lv.${lv}] ｜ 切換 / 新建車手 ▾`,
@@ -1356,7 +1358,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       modalCarTitle: '選擇你的賽車',
       tierStarter: '基本款', tierPrize: '🎁 破關獎勵', tierAd: '✨ 廣告／第10關', tierMythic: '👑 傳說限定',
       pauseRestart: '🔄 重新開始本關', hudRestartTitle: '重新開始本關',
-      posterCoins: (c) => `+${c} 金幣 🪙`, posterStreak: (n) => `🔥 ${n} 連勝`
+      posterCoins: (c) => `+${c} 金幣 🪙`, posterStreak: (n) => `🔥 ${n} 連勝`,
+      adUnavailable: '廣告暫時無法載入（請檢查網路或關閉廣告攔截器）'
     });
     const I18N_DICT = I18N;
 
@@ -5624,6 +5627,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           ui2.doubleCoinsBtn.textContent = t('doubleCoinsClaimed');
           SoundFX.unlockSound();
           spawnCoinBurst(28);
+        } else if (!rewarded) {
+          showToast('🎬', t('doubleCoinsBtn'), t('adUnavailable'), true);
         }
       });
     });
