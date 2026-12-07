@@ -3867,6 +3867,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           saveProgress();
           SoundFX.unlockSound();
           renderGarage();
+        } else {
+          showToast('🎬', t('watchAdBtn'), t('adUnavailable'), true);
         }
       });
     }
