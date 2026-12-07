@@ -977,6 +977,44 @@ textarea, input { -webkit-user-select: text; user-select: text; }
         } catch (e) {}
       }
     };
+    /* =========================================================================
+     * 0.55 CLOUD & LOCAL DUAL-SAVE (CrazyGames SDK v3 Data Module + SafeStorage)
+     * ========================================================================= */
+    async function saveGameData(key, value) {
+      const strVal = typeof value === 'string' ? value : JSON.stringify(value);
+      SafeStorage.set(key, strVal);
+      try {
+        const dataApi = window.CrazyGames?.SDK?.data;
+        if (dataApi && PlatformSDK.cgReady) {
+          if (typeof dataApi.set === 'function') {
+            await dataApi.set(key, strVal);
+          } else if (typeof dataApi.setItem === 'function') {
+            await dataApi.setItem(key, strVal);
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function loadGameData(key, fallback = null) {
+      try {
+        const dataApi = window.CrazyGames?.SDK?.data;
+        if (dataApi && PlatformSDK.cgReady) {
+          let cloudVal = null;
+          if (typeof dataApi.get === 'function') {
+            cloudVal = await dataApi.get(key);
+          } else if (typeof dataApi.getItem === 'function') {
+            cloudVal = await dataApi.getItem(key);
+          }
+          if (cloudVal !== null && cloudVal !== undefined && cloudVal !== '') {
+            const strVal = typeof cloudVal === 'string' ? cloudVal : JSON.stringify(cloudVal);
+            SafeStorage.set(key, strVal);
+            return cloudVal;
+          }
+        }
+      } catch (e) {}
+      return SafeStorage.get(key, fallback);
+    }
+
 
     /* =========================================================================
      * 0.6 PURE OFFLINE GLOBAL PERCENTILE (Logistic / Normal CDF Approximation)
@@ -2618,8 +2656,51 @@ textarea, input { -webkit-user-select: text; user-select: text; }
         return this.profiles[last];
       },
       persist() {
-        SafeStorage.setJSON('mtr_profiles_v2', this.profiles);
-        SafeStorage.set('mtr_last_active_player', this.active);
+        saveGameData('mtr_profiles_v2', JSON.stringify(this.profiles));
+        saveGameData('mtr_last_active_player', this.active);
+      },
+      async syncFromCloud() {
+        try {
+          const rawProfiles = await loadGameData('mtr_profiles_v2', null);
+          const cloudActive = await loadGameData('mtr_last_active_player', '');
+          const cloudLang = await loadGameData('mtr_lang', '');
+          const cloudWelcomed = await loadGameData('mtr_welcomed', '');
+          let changed = false;
+          if (rawProfiles) {
+            const parsed = typeof rawProfiles === 'string' ? JSON.parse(rawProfiles) : rawProfiles;
+            if (parsed && typeof parsed === 'object') {
+              Object.keys(parsed).slice(0, 40).forEach((k) => {
+                const cp = normalizeProfile(parsed[k], k);
+                const lp = this.profiles[k];
+                const cloudScore = cp.xp + cp.stats.totalCorrect * 10 + cp.coins;
+                const localScore = lp ? (lp.xp + lp.stats.totalCorrect * 10 + lp.coins) : -1;
+                if (!lp || cloudScore > localScore) {
+                  this.profiles[k] = cp;
+                  changed = true;
+                }
+              });
+            }
+          }
+          if (cloudActive && this.profiles[cloudActive] && this.active !== cloudActive) {
+            this.active = cloudActive;
+            changed = true;
+          }
+          if (changed) {
+            progress = this.profiles[this.active] || progress;
+            refreshCarLocks();
+            selectedStageId = progress.unlockedStage;
+            renderStageSelect();
+            if (ui.garageScreen.classList.contains('active')) renderGarage();
+          }
+          if ((cloudLang === 'en' || cloudLang === 'zh') && cloudLang !== currentLang) {
+            currentLang = cloudLang;
+            applyLanguage();
+          }
+          if (cloudWelcomed === '1') {
+            SafeStorage.set('mtr_welcomed', '1');
+            ui.nameModal.classList.remove('active');
+          }
+        } catch (e) {}
       },
       find(name) {
         const low = String(name).toLowerCase();
@@ -2939,7 +3020,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
     }
 
     function switchDriver(name) {
-      SafeStorage.set('mtr_welcomed', '1');
+      saveGameData('mtr_welcomed', '1');
       const res = ProfileManager.switchTo(name);
       refreshCarLocks();
       selectedStageId = progress.unlockedStage;
@@ -5392,7 +5473,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       SoundFX.unlock();
       SoundFX.click();
       currentLang = currentLang === 'zh' ? 'en' : 'zh';
-      SafeStorage.set('mtr_lang', currentLang);
+      saveGameData('mtr_lang', currentLang);
       applyLanguage();
     });
 
@@ -5477,7 +5558,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       document.body.removeChild(a);
     });
 
-    ui2.nameClose.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); SafeStorage.set('mtr_welcomed', '1'); ui.nameModal.classList.remove('active'); });
+    ui2.nameClose.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); saveGameData('mtr_welcomed', '1'); ui.nameModal.classList.remove('active'); });
     ui.nameModal.addEventListener('click', (e) => { if (e.target === ui.nameModal) ui.nameModal.classList.remove('active'); });
     ui2.dailyCard.addEventListener('click', () => { SoundFX.unlock(); startRace(0, 'daily'); });
     ui2.endlessCard.addEventListener('click', () => {
@@ -5585,7 +5666,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
 
     applyLanguage();
     checkAchievements({}, true);
-    PlatformSDK.init();
+    PlatformSDK.init().then(() => ProfileManager.syncFromCloud());
     if (SafeStorage.get('mtr_welcomed', '') !== '1') {
       openNameModal();
     }
