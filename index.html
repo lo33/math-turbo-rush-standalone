@@ -293,6 +293,105 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .answers-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
 .ans-btn { min-height: 40px; font-size: 17px; }
 }
+
+/* ===== PORTAL RELEASE ADDITIONS ===== */
+textarea, input { -webkit-user-select: text; user-select: text; }
+.driver-pill { display: inline-flex; flex-direction: column; gap: 4px; align-items: stretch; min-width: 150px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.5); color: #e0f2fe; border-radius: 14px; padding: 5px 12px 6px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: left; transition: transform 0.1s ease, background 0.15s ease; }
+.driver-pill:hover { background: rgba(56, 189, 248, 0.28); transform: translateY(-1px); }
+.driver-xp { display: block; height: 5px; border-radius: 3px; background: rgba(15, 23, 42, 0.85); overflow: hidden; }
+.driver-xp i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #facc15); transition: width 0.4s ease; }
+.mode-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+.mode-card { position: relative; display: flex; flex-direction: column; gap: 3px; text-align: left; border-radius: 14px; padding: 9px 12px; cursor: pointer; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.92); color: #f8fafc; transition: transform 0.12s ease, filter 0.15s ease; min-width: 0; }
+.mode-card:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.mode-card.daily { background: linear-gradient(135deg, #ea580c, #db2777); border-color: #fdba74; box-shadow: 0 0 18px rgba(249, 115, 22, 0.45); animation: dailyPulse 2.2s ease-in-out infinite; }
+.mode-card.endless { background: linear-gradient(135deg, #0e7490, #4338ca); border-color: #67e8f9; }
+.mode-card.endless.locked { filter: grayscale(0.85) brightness(0.8); border-style: dashed; }
+.mode-card.career { background: linear-gradient(135deg, #a16207, #78350f); border-color: #fde047; }
+.mc-title { font-size: 13.5px; font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-sub { font-size: 11px; font-weight: 700; opacity: 0.92; line-height: 1.25; }
+.mc-pips { display: flex; gap: 4px; margin-top: 2px; }
+.mc-pips i { width: 14px; height: 14px; border-radius: 50%; background: rgba(15, 23, 42, 0.55); border: 1.5px solid rgba(255, 255, 255, 0.55); font-style: normal; font-size: 9px; line-height: 11px; text-align: center; }
+.mc-pips i.on { background: #fde047; border-color: #fff; color: #7c2d12; }
+@keyframes dailyPulse { 0%, 100% { box-shadow: 0 0 12px rgba(249, 115, 22, 0.4); } 50% { box-shadow: 0 0 26px rgba(249, 115, 22, 0.85); } }
+.modal-overlay { position: fixed; inset: 0; z-index: 9985; display: none; align-items: center; justify-content: center; padding: 12px; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px); }
+.modal-overlay.active { display: flex; }
+.modal-box { position: relative; width: 100%; max-width: 640px; max-height: 92dvh; overflow-y: auto; background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%); border: 2px solid rgba(250, 204, 21, 0.55); border-radius: 22px; padding: 20px 18px 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72); }
+.modal-x { position: absolute; top: 10px; right: 10px; z-index: 5; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, 0.5); background: rgba(15, 23, 42, 0.9); color: #f8fafc; font-size: 16px; font-weight: 900; cursor: pointer; }
+.modal-x:hover { background: rgba(71, 85, 105, 0.95); }
+.modal-title { font-size: 19px; font-weight: 900; color: #fde047; margin: 0 40px 10px 2px; }
+.tab-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.tab-btn { flex: 1; padding: 9px 8px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9); color: #cbd5e1; font-weight: 800; font-size: 13px; cursor: pointer; }
+.tab-btn.active { background: linear-gradient(180deg, #facc15, #eab308); color: #0f172a; border-color: #fde047; }
+.lv-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.lv-badge { min-width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #1c1917; background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b); box-shadow: 0 0 16px rgba(250, 204, 21, 0.6); }
+.lv-title { font-size: 17px; font-weight: 900; color: #fff; }
+.lv-name { font-size: 12px; color: var(--text-muted); font-weight: 700; }
+.xp-bar { height: 12px; border-radius: 7px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.3); overflow: hidden; }
+.xp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #a78bfa, #facc15); }
+.xp-text { font-size: 11.5px; color: var(--text-muted); font-weight: 700; text-align: right; margin: 3px 2px 10px; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat-tile { background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 12px; padding: 9px 11px; }
+.stat-tile b { display: block; font-size: 21px; font-weight: 900; color: #fde047; font-family: var(--font-mono); }
+.stat-tile span { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.save-box { border-top: 1px dashed rgba(148, 163, 184, 0.35); padding-top: 10px; }
+.save-title { font-size: 13px; font-weight: 800; color: #7dd3fc; margin-bottom: 6px; }
+.save-box textarea { width: 100%; height: 66px; resize: none; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(2, 6, 23, 0.85); color: #e2e8f0; font-family: var(--font-mono); font-size: 11px; padding: 8px; }
+.save-btns { display: flex; gap: 8px; align-items: center; margin-top: 7px; flex-wrap: wrap; }
+.save-btns .btn-secondary { padding: 8px 16px; font-size: 13px; }
+.save-status { font-size: 12px; font-weight: 700; color: #86efac; }
+.save-status.err { color: #fca5a5; }
+.trophy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.trophy { position: relative; text-align: center; border-radius: 14px; padding: 10px 6px; background: rgba(30, 41, 59, 0.9); border: 1.5px dashed rgba(148, 163, 184, 0.35); color: #94a3b8; min-height: 108px; }
+.trophy .tr-ico { font-size: 28px; line-height: 1.1; filter: grayscale(1); opacity: 0.55; }
+.trophy .tr-name { font-size: 12px; font-weight: 900; margin-top: 4px; }
+.trophy .tr-desc { font-size: 10.5px; font-weight: 600; margin-top: 2px; line-height: 1.25; }
+.trophy.on { color: #fff7ed; border: 2px solid #fde047; background: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.38), rgba(120, 53, 15, 0.55)); box-shadow: 0 0 16px rgba(250, 204, 21, 0.55); }
+.trophy.on .tr-ico { filter: none; opacity: 1; text-shadow: 0 0 12px rgba(253, 224, 71, 0.9); }
+.prize-row { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.prize-chip { font-size: 11.5px; font-weight: 800; padding: 8px 6px; border-radius: 12px; text-align: center; background: rgba(30, 41, 59, 0.9); border: 1px dashed rgba(148, 163, 184, 0.4); color: #94a3b8; line-height: 1.3; }
+.prize-chip.on { color: #fde047; border: 1.5px solid #fde047; border-style: solid; }
+.sec-mini { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; color: #7dd3fc; margin: 14px 0 6px; }
+.chip-title { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-muted); margin: 14px 0 6px; }
+.profile-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-height: 112px; overflow-y: auto; }
+.p-chip { border-radius: 999px; padding: 6px 12px; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(51, 65, 85, 0.9); color: #f8fafc; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+.p-chip.active { background: #facc15; color: #0f172a; border-color: #fff; }
+#toast-stack { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 9995; display: flex; flex-direction: column; gap: 8px; pointer-events: none; width: min(92vw, 420px); }
+.toast { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #fde047, #f59e0b); color: #1c1917; border-radius: 14px; padding: 9px 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(250, 204, 21, 0.65); animation: toastIn 0.45s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
+.toast.out { animation: toastOut 0.4s ease both; }
+.toast-icon { font-size: 26px; }
+.toast-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.toast-text b { font-size: 13px; font-weight: 900; }
+.toast-text small { font-size: 12px; font-weight: 700; opacity: 0.85; }
+@keyframes toastIn { from { transform: translateY(-130%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes toastOut { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-130%); opacity: 0; } }
+.reward-box { display: none; align-items: center; gap: 12px; margin: 0 0 10px; padding: 11px 13px; border-radius: 16px; background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(217, 70, 239, 0.18)); border: 2px solid rgba(250, 204, 21, 0.65); }
+.reward-box.visible { display: flex; animation: rwPop 0.6s cubic-bezier(0.2, 1.4, 0.3, 1) both; }
+.rw-chest { font-size: 44px; line-height: 1; animation: chestBounce 0.9s ease-in-out 3; }
+.rw-main { flex: 1; min-width: 0; }
+.rw-title { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: #fde047; }
+.rw-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
+.rw-chip { font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.45); color: #f8fafc; }
+.rw-chip.coin { color: #fde047; border-color: #facc15; }
+.rw-chip.xp { color: #7dd3fc; border-color: #38bdf8; }
+.rw-chip.fire { color: #fdba74; border-color: #fb923c; }
+.rw-chip.pb { color: #67e8f9; border-color: #22d3ee; }
+.rw-chip.lv { color: #86efac; border-color: #4ade80; }
+.rw-xpbar { height: 8px; border-radius: 5px; background: rgba(15, 23, 42, 0.85); overflow: hidden; }
+.rw-xpbar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #facc15); }
+.rw-lv { font-size: 11px; font-weight: 700; color: #cbd5e1; margin-top: 3px; }
+@keyframes rwPop { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes chestBounce { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-10px) rotate(-8deg); } 60% { transform: translateY(0) rotate(7deg); } }
+#burst-layer { position: fixed; inset: 0; z-index: 9980; pointer-events: none; overflow: hidden; }
+.burst-coin { position: absolute; left: 50%; top: 40%; font-size: 26px; animation: burstFly 1.4s cubic-bezier(0.15, 0.7, 0.3, 1) forwards; }
+@keyframes burstFly { 0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot)); opacity: 0; } }
+@media (max-width: 780px) {
+.mode-row { grid-template-columns: 1fr 1fr; gap: 7px; }
+.mode-card.daily { grid-column: 1 / -1; }
+.trophy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prize-row { grid-template-columns: 1fr; }
+.driver-pill { min-width: 0; font-size: 12px; }
+.rw-chest { font-size: 34px; }
+}
 </style>
 </head>
 <body>
@@ -393,13 +492,19 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             <div class="brand-sub" id="stage-brand-sub">10-STAGE CHAMPIONSHIP • FINISH 1ST TO UNLOCK NEXT STAGE</div>
           </div>
           <div class="wallet-bar">
-            <div class="player-greet-pill" id="player-greet-pill">
-              <span id="player-greet-text">👋 Hi, Racer #1</span>
-              <button id="edit-name-btn" class="edit-name-btn" type="button" title="Edit Racer Name" aria-label="Edit Racer Name">✏️</button>
-            </div>
+            <button id="edit-name-btn" class="driver-pill" type="button" title="Switch / New Driver" aria-label="Switch / New Driver">
+              <span id="player-greet-text">👤 TurboRacer [Lv.1]</span>
+              <span class="driver-xp"><i id="driver-xp-fill"></i></span>
+            </button>
             <div class="crown-pill" id="champion-crown-pill">👑 GRAND CHAMPION</div>
             <div class="coin-pill" id="stage-coins-pill">🪙 0</div>
           </div>
+        </div>
+
+        <div class="mode-row">
+          <button id="daily-card" class="mode-card daily" type="button"></button>
+          <button id="endless-card" class="mode-card endless" type="button"></button>
+          <button id="career-btn" class="mode-card career" type="button"></button>
         </div>
 
         <div class="stage-grid" id="stage-grid"></div>
@@ -463,6 +568,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           <div class="award-title" id="award-title-text">[ROOKIE ARITHMETIC TYRANT]</div>
           <div class="award-quote" id="award-quote-text">"Won before even hitting full throttle — did you guys need a calculator for that?"</div>
         </div>
+
+        <div id="reward-box" class="reward-box"></div>
 
         <div class="score-card">
           <div class="score-card-stripe"></div>
@@ -553,16 +660,35 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       </div>
     </div>
 
-    <!-- DRIVER REGISTRATION MODAL -->
+    <!-- DRIVER SWITCHER MODAL (multi-profile) -->
     <div id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
       <div class="name-box">
+        <button id="name-close-btn" class="modal-x" type="button" aria-label="Close">✕</button>
         <div class="name-badge-icon">🏎️✨</div>
-        <div class="name-title" id="name-modal-title">DRIVER REGISTRATION</div>
-        <p class="name-desc" id="name-modal-desc">Pick a cute racer nickname (max 12 chars) for your car tag &amp; trophy card!</p>
+        <div class="name-title" id="name-modal-title">SWITCH / NEW DRIVER</div>
+        <p class="name-desc" id="name-modal-desc">Type any name.</p>
         <input id="player-name-input" class="name-input" type="text" maxlength="12" autocomplete="off" placeholder="Enter your racer name..." />
         <button id="save-name-btn" class="btn-primary" type="button" style="width:100%;">GO! 🏁</button>
+        <div class="chip-title" id="profile-chips-title">LOCAL DRIVERS</div>
+        <div class="profile-chips" id="profile-chips"></div>
       </div>
     </div>
+
+    <!-- CAREER & TROPHIES MODAL -->
+    <div id="career-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="career-title">
+      <div class="modal-box">
+        <button id="career-close-btn" class="modal-x" type="button" aria-label="Close">✕</button>
+        <div class="modal-title" id="career-title">🏆 CAREER &amp; TROPHIES</div>
+        <div class="tab-row">
+          <button id="tab-career" class="tab-btn active" type="button">📊 Career</button>
+          <button id="tab-trophy" class="tab-btn" type="button">🏅 Trophies</button>
+        </div>
+        <div id="career-body"></div>
+      </div>
+    </div>
+
+    <div id="toast-stack" aria-live="polite"></div>
+    <div id="burst-layer" aria-hidden="true"></div>
   </div>
 
   <script>
@@ -821,7 +947,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       blaze: { name: '烈焰 GT', role: '草莓雙門跑車', perk: '均衡的草莓紅 Q 版跑車，極速穩定好駕馭。' },
       viper: { name: '氮氣毒蛇', role: '閃電貓耳跑車', perk: '閃電黃貓耳賽車！爆發性氮氣搭配愛心星火特效。' },
       shield: { name: '神盾巡洋艦', role: '薄荷玩具吉普', perk: '胖嘟嘟薄荷藍休旅車！答錯減速懲罰減半、抓地力強。' },
-      prototype: { name: '獨角獸火箭', role: '隱藏夢幻超跑', perk: '廣告解鎖 • 夢幻紫獨角獸火箭，自帶彩虹尾焰！🦄' }
+      prototype: { name: '獨角獸火箭', role: '隱藏夢幻超跑', perk: '通關第 10 關或廣告解鎖 • 夢幻紫獨角獸火箭，自帶彩虹尾焰！🦄' },
+      neon: { name: '霓虹閃電超跑', role: '閃電獎品跑車', perk: '破關獎品車 • 通關第 5 關解鎖！發光青藍閃電超跑，極速驚人。⚡' },
+      golden: { name: '黃金冠軍塗裝', role: '皇家黃金塗裝', perk: '破關獎品車 • 每日打卡 7 天解鎖！閃耀黃金塗裝與皇冠。👑' }
     };
 
     const UPGRADES_ZH = {
@@ -829,6 +957,132 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       turbo: { name: '雙渦輪增壓', desc: '每級 +8% 加速推力' },
       grip: { name: '空力與抓地力', desc: '每級減少 8% 阻力與失速' }
     };
+
+
+    /* =========================================================================
+     * 0.8 PORTAL RELEASE I18N EXTENSIONS (merged into I18N_DICT: EN / ZH-HANT)
+     * ========================================================================= */
+    Object.assign(I18N.en, {
+      driverLabel: (n, lv) => `👤 ${n} [Lv.${lv}] ｜ Switch / New Driver ▾`,
+      nameTitle: 'SWITCH / NEW DRIVER',
+      nameDesc: 'Type any name (max 12). An existing name loads that driver\'s full progress; a new name starts a fresh save.',
+      namePlaceholder: 'Enter driver name...',
+      nameSaveBtn: 'LOAD / CREATE 🏁',
+      profileChipsTitle: 'LOCAL DRIVERS (TAP TO SWITCH)',
+      profileLoaded: 'DRIVER LOADED', profileCreated: 'NEW DRIVER CREATED',
+      dailyTitle: '🔥 DAILY CHALLENGE',
+      dailyTodo: 'Win 1st place today = 2× coins + stamp!',
+      dailyDone: (best) => `✅ Stamped today • Best ${best}s`,
+      dailyStreak: (n) => `Streak ${n}/7 → 👑 Golden Champion`,
+      dailyTag: '🔥 DAILY',
+      endlessTitle: '♾️ ENDLESS TIME ATTACK',
+      endlessLocked: '🔒 Clear Stage 2 to unlock',
+      endlessSubTxt: (d, c) => d > 0 ? `Best ${d.toLocaleString()}m • Max combo ${c}x` : '30s start • +5s per 5 correct!',
+      endlessLockedHint: 'Clear Stage 2 (finish 1st) to unlock Endless Time Attack!',
+      endlessLabel: '♾️ ENDLESS • TIME ATTACK',
+      endlessPlus: '⏱ +5s!',
+      endlessEnd: (d, nb) => `⏱ TIME'S UP! ${d.toLocaleString()}m${nb ? ' • NEW RECORD! 🏆' : ''}`,
+      endlessSub: (n) => `DRIVER: ${n} • ENDLESS TIME ATTACK`,
+      shareEndless: (n, car, d, time, acc, combo, pr) => `🏎️ MATH TURBO RUSH — ENDLESS TIME ATTACK\n👤 ${n} (${car})\n📏 ${d.toLocaleString()}m • ⏱ ${time}s • 🎯 ${acc}% • 🔥 ${combo}x\n📊 BEAT ${pr}% OF GLOBAL DRIVERS`,
+      careerBtnTitle: '🏆 CAREER & TROPHIES',
+      careerBtnSub: (n) => `${n}/12 trophies unlocked`,
+      careerTitle: '🏆 CAREER & TROPHIES HALL',
+      tabCareer: '📊 Career', tabTrophy: (n) => `🏅 Trophies ${n}/12`,
+      statCorrect: 'Lifetime Correct Answers', statKm: 'Total Distance (km)', statWins: 'Career 1st-Place Wins', statCombo: 'All-Time Max Combo',
+      statEndless: 'Endless Best (m)', statDaily: 'Daily Streak (days)',
+      xpText: (c, n) => `${c} / ${n} XP`, maxLevel: 'MAX LEVEL',
+      rankTitles: ['Rookie Cadet', 'Street Racer', 'Circuit Driver', 'Turbo Ace', 'Drift Master', 'Speed Hero', 'Math Phantom', 'Nitro Legend', 'Apex Champion', 'Galaxy Grand Master'],
+      saveTitle: '💾 Save Code (Backup / Transfer between devices)',
+      exportBtn: '📤 Export', importBtn: '📥 Import',
+      savePlaceholder: 'Paste a Save Code here, then tap Import...',
+      exportOk: 'Code generated & copied!', exportOkNoCopy: 'Code generated — copy it from the box.',
+      importOk: (n) => `Loaded driver "${n}"!`, importFail: 'Invalid Save Code.',
+      prizeTitle: '🎁 PRIZE CARS',
+      achUnlocked: '🏆 ACHIEVEMENT UNLOCKED!', carUnlocked: '🎁 NEW CAR UNLOCKED!', levelUp: (lv) => `LEVEL UP! Lv.${lv}`,
+      ach_firstWin: 'First Victory', achd_firstWin: 'Finish 1st in any race',
+      ach_combo10: 'Combo x10', achd_combo10: 'Reach a 10x combo',
+      ach_combo20: 'Combo x20', achd_combo20: 'Reach a 20x combo',
+      ach_perfect: 'Perfectionist', achd_perfect: 'Win a race with 100% accuracy',
+      ach_correct100: 'Number Cruncher', achd_correct100: 'Answer 100 questions correctly',
+      ach_correct500: 'Math Machine', achd_correct500: 'Answer 500 questions correctly',
+      ach_km20: 'Road Warrior', achd_km20: 'Drive a total of 20 km',
+      ach_allStages: 'Grand Champion', achd_allStages: 'Clear all 10 stages',
+      ach_endless3000: 'Endless Legend', achd_endless3000: 'Reach 3,000m in Endless mode',
+      ach_daily3: 'Daily Regular', achd_daily3: 'Win the Daily Challenge 3 days in a row',
+      ach_daily7: 'Daily Devotee', achd_daily7: 'Win the Daily Challenge 7 days in a row',
+      ach_streak3: 'Hat-Trick', achd_streak3: 'Win 3 races in a row',
+      lockedAdTag: '🔒 STAGE 10 / AD', lockedTag_neon: '🔒 CLEAR STAGE 5', lockedTag_golden: '🔒 7-DAY STREAK',
+      hint_neon: 'Clear Stage 5 (finish 1st) to unlock Neon Bolt!',
+      hint_golden: 'Win the Daily Challenge 7 days in a row for the Golden Champion!',
+      hint_prototype: 'Clear Stage 10 or watch an ad to unlock Unicorn Rocket!',
+      prizeNeon: 'Clear Stage 5', prizeProto: 'Clear Stage 10', prizeGolden: '7-day Daily Streak',
+      resDaily: (n, first) => `🔥 DAILY CHALLENGE CLEAR! Streak ${n}${first ? ' • 2× COINS!' : ''}`,
+      rewardChest: '🎁 REWARD CHEST',
+      rwStreak: (n, m) => `🔥 Win Streak ${n} · ×${m}`,
+      rwDaily: '📅 Daily 2×', rwPb: '👻 NEW PB!', rwLevelUp: (lv) => `⬆ Level ${lv}!`,
+      ghostTitle: 'PB GHOST', ghostHint: (s) => `Beat your personal best ${s}s!`
+    });
+    Object.assign(I18N.zh, {
+      driverLabel: (n, lv) => `👤 ${n} [Lv.${lv}] ｜ 切換 / 新建車手 ▾`,
+      nameTitle: '切換 / 新建車手',
+      nameDesc: '輸入任意名字（最多 12 字）。名字已存在 → 載入該車手完整進度；新名字 → 開新存檔。',
+      namePlaceholder: '輸入車手名字...',
+      nameSaveBtn: '載入 / 建立 🏁',
+      profileChipsTitle: '本機車手（點擊快速切換）',
+      profileLoaded: '已載入車手', profileCreated: '已建立新車手',
+      dailyTitle: '🔥 每日挑戰 DAILY CHALLENGE',
+      dailyTodo: '今日奪冠即享雙倍金幣＋打卡印章！',
+      dailyDone: (best) => `✅ 今日已打卡 • 最佳 ${best} 秒`,
+      dailyStreak: (n) => `連續 ${n}/7 天 → 👑 黃金冠軍塗裝`,
+      dailyTag: '🔥 每日挑戰',
+      endlessTitle: '♾️ 無盡極速挑戰',
+      endlessLocked: '🔒 通關第 2 關後解鎖',
+      endlessSubTxt: (d, c) => d > 0 ? `最高 ${d.toLocaleString()}m • 最高連擊 ${c}x` : '30 秒起跑 • 每答對 5 題 +5 秒！',
+      endlessLockedHint: '先奪下第 2 關冠軍，即可解鎖無盡極速挑戰！',
+      endlessLabel: '♾️ 無盡 • 極速挑戰',
+      endlessPlus: '⏱ +5 秒！',
+      endlessEnd: (d, nb) => `⏱ 時間到！${d.toLocaleString()}m${nb ? ' • 新紀錄！🏆' : ''}`,
+      endlessSub: (n) => `車手：${n} • 無盡極速挑戰`,
+      shareEndless: (n, car, d, time, acc, combo, pr) => `🏎️ MATH TURBO RUSH 無盡極速挑戰\n👤 ${n}（${car}）\n📏 ${d.toLocaleString()}m • ⏱ ${time}s • 🎯 ${acc}% • 🔥 ${combo}x\n📊 擊敗全球 ${pr}% 的車手`,
+      careerBtnTitle: '🏆 生涯榮譽成就館',
+      careerBtnSub: (n) => `已解鎖 ${n}/12 座獎盃`,
+      careerTitle: '🏆 生涯榮譽成就館',
+      tabCareer: '📊 車手生涯', tabTrophy: (n) => `🏅 獎盃牆 ${n}/12`,
+      statCorrect: '生涯答對總題數', statKm: '累積總行駛里程 (km)', statWins: '生涯奪冠總次數', statCombo: '歷史最高連擊 (Max Combo)',
+      statEndless: '無盡模式最高 (m)', statDaily: '每日挑戰連續天數',
+      xpText: (c, n) => `${c} / ${n} XP`, maxLevel: '已達滿級',
+      rankTitles: ['見習新秀', '街頭車手', '賽道駕駛', '渦輪王牌', '漂移大師', '極速英雄', '心算幻影', '氮氣傳奇', '巔峰冠軍', '銀河宗師'],
+      saveTitle: '💾 存檔代碼（備份／跨裝置轉移）',
+      exportBtn: '📤 匯出', importBtn: '📥 匯入',
+      savePlaceholder: '在此貼上存檔代碼，再按「匯入」...',
+      exportOk: '代碼已產生並複製！', exportOkNoCopy: '代碼已產生，請從上方方框複製。',
+      importOk: (n) => `已載入車手「${n}」！`, importFail: '存檔代碼無效。',
+      prizeTitle: '🎁 破關獎品車',
+      achUnlocked: '🏆 成就解鎖！', carUnlocked: '🎁 解鎖新賽車！', levelUp: (lv) => `升級！Lv.${lv}`,
+      ach_firstWin: '首次奪冠', achd_firstWin: '任一比賽拿下第 1 名',
+      ach_combo10: '10 連擊', achd_combo10: '達成 10 連擊',
+      ach_combo20: '20 連擊', achd_combo20: '達成 20 連擊',
+      ach_perfect: '完美主義者', achd_perfect: '以 100% 準確率奪冠',
+      ach_correct100: '心算新星', achd_correct100: '累積答對 100 題',
+      ach_correct500: '心算機器', achd_correct500: '累積答對 500 題',
+      ach_km20: '公路戰士', achd_km20: '累積行駛 20 公里',
+      ach_allStages: '全關制霸', achd_allStages: '通關全部 10 個關卡',
+      ach_endless3000: '無盡傳奇', achd_endless3000: '無盡模式突破 3000m',
+      ach_daily3: '每日常客', achd_daily3: '每日挑戰連續 3 天奪冠',
+      ach_daily7: '每日狂熱者', achd_daily7: '每日挑戰連續 7 天奪冠',
+      ach_streak3: '帽子戲法', achd_streak3: '連續 3 場奪冠',
+      lockedAdTag: '🔒 通關第10關／廣告', lockedTag_neon: '🔒 通關第 5 關', lockedTag_golden: '🔒 打卡 7 天',
+      hint_neon: '通關第 5 關（奪得第 1 名）即可解鎖霓虹閃電超跑！',
+      hint_golden: '每日挑戰連續 7 天奪冠，解鎖黃金冠軍塗裝！',
+      hint_prototype: '通關第 10 關或觀看廣告，解鎖夢幻獨角獸火箭車！',
+      prizeNeon: '通關第 5 關', prizeProto: '通關第 10 關', prizeGolden: '每日打卡 7 天',
+      resDaily: (n, first) => `🔥 每日挑戰成功！連續 ${n} 天${first ? ' • 金幣 2 倍！' : ''}`,
+      rewardChest: '🎁 破關獎品寶箱',
+      rwStreak: (n, m) => `🔥 連勝 ${n} · ×${m}`,
+      rwDaily: '📅 每日 2 倍', rwPb: '👻 新個人最佳！', rwLevelUp: (lv) => `⬆ 升到 Lv.${lv}！`,
+      ghostTitle: 'PB 幽靈車', ghostHint: (s) => `挑戰你的個人最佳 ${s} 秒！`
+    });
+    const I18N_DICT = I18N;
 
     function t(key, ...args) {
       const dict = I18N[currentLang] || I18N.en;
@@ -1252,10 +1506,24 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       },
       {
         id: 'prototype', name: 'Unicorn Rocket', role: 'Secret Hypercar', roleColor: '#d8b4fe',
-        perk: 'Ad Unlock • Dreamy purple unicorn rocket with rainbow tail flame! 🦄',
-        locked: SafeStorage.get('mtr_proto_unlocked') !== '1',
+        perk: 'Clear Stage 10 or Ad Unlock • Dreamy purple unicorn rocket with rainbow tail flame! 🦄',
+        locked: true,
         bodyColor: '#a855f7', accentColor: '#f5d0fe', trimColor: '#6b21a8', style: 'proto',
         physics: { baseMaxKmh: 296, boostLv1: 64, boostLv2: 108, boostLv3: 174, dragRate: 0.20, stallDropRatio: 0.28 }
+      },
+      {
+        id: 'neon', name: 'Neon Bolt', role: 'Lightning Supercar', roleColor: '#67e8f9',
+        perk: 'Prize Car • Clear Stage 5! Glowing cyan lightning supercar with blazing top speed. ⚡',
+        locked: true, glow: 'rgba(34, 211, 238, 0.9)', emblem: 'bolt',
+        bodyColor: '#06b6d4', accentColor: '#a5f3fc', trimColor: '#155e75', style: 'gt',
+        physics: { baseMaxKmh: 300, boostLv1: 58, boostLv2: 104, boostLv3: 168, dragRate: 0.24, stallDropRatio: 0.34 }
+      },
+      {
+        id: 'golden', name: 'Golden Champion', role: 'Royal Gold Livery', roleColor: '#fde047',
+        perk: 'Prize Car • 7-day Daily Streak! Dazzling golden champion livery with a royal crown. 👑',
+        locked: true, glow: 'rgba(250, 204, 21, 0.95)', emblem: 'crown',
+        bodyColor: '#eab308', accentColor: '#fef9c3', trimColor: '#a16207', style: 'cruiser',
+        physics: { baseMaxKmh: 292, boostLv1: 60, boostLv2: 100, boostLv3: 162, dragRate: 0.22, stallDropRatio: 0.28 }
       }
     ];
 
@@ -1271,6 +1539,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
      */
     function drawCar(ctx, x, y, width, height, spec, fx = {}) {
       ctx.save();
+      if (fx.ghost) {
+        ctx.globalAlpha = 0.5;
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.95)';
+        ctx.shadowBlur = 16;
+      } else if (spec.glow) {
+        ctx.shadowColor = spec.glow;
+        ctx.shadowBlur = 12;
+      }
 
       // Bouncy toy suspension & cute wheelie squash/stretch
       const bounce = fx.bouncePhase ? Math.sin(fx.bouncePhase) * 2.2 : 0;
@@ -1558,6 +1834,31 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ctx.restore();
       }
 
+      // Prize-car emblems: lightning bolt (Neon Bolt) / royal crown (Golden Champion)
+      if (spec.emblem === 'bolt') {
+        const u = width * 0.17;
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#fef08a';
+        ctx.strokeStyle = '#0e7490';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(u * 0.35, -u * 1.35); ctx.lineTo(-u * 0.75, u * 0.15); ctx.lineTo(-u * 0.05, u * 0.15);
+        ctx.lineTo(-u * 0.4, u * 1.35); ctx.lineTo(u * 0.8, -u * 0.35); ctx.lineTo(u * 0.1, -u * 0.35);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (spec.emblem === 'crown') {
+        const u = width * 0.2;
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#fde047';
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-u, u * 0.55); ctx.lineTo(-u, -u * 0.55); ctx.lineTo(-u * 0.5, -u * 0.05); ctx.lineTo(0, -u * 0.85);
+        ctx.lineTo(u * 0.5, -u * 0.05); ctx.lineTo(u, -u * 0.55); ctx.lineTo(u, u * 0.55);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath(); ctx.arc(0, u * 0.12, u * 0.17, 0, Math.PI * 2); ctx.fill();
+      }
+
       ctx.restore();
     }
 
@@ -1572,8 +1873,19 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     /* =========================================================================
      * 4. STAGE-AWARE MATH QUESTION GENERATOR (Driven by Gear 1/2/3 + Stage)
      * ========================================================================= */
+    let rng = Math.random;
+    function mulberry32(seed) {
+      let a = seed | 0;
+      return function () {
+        a = (a + 0x6D2B79F5) | 0;
+        let tt = Math.imul(a ^ (a >>> 15), 1 | a);
+        tt = (tt + Math.imul(tt ^ (tt >>> 7), 61 | tt)) ^ tt;
+        return ((tt ^ (tt >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
     function randInt(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
+      return Math.floor(rng() * (max - min + 1)) + min;
     }
 
     function generateQuestionForGear(gear, stageId) {
@@ -1584,7 +1896,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (tier === 1) {
         // Gear 1: gentler numbers on Stage 1, scaling up across stages
         const isRookie = stageId === 1;
-        if (Math.random() < 0.56) {
+        if (rng() < 0.56) {
           const a = isRookie ? randInt(4, 24) : randInt(14, 72);
           const b = isRookie ? randInt(3, 18) : randInt(11, 54);
           answer = a + b;
@@ -1598,7 +1910,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       } else if (tier === 2) {
         // Gear 2: basic times table on Stages 1-3, advanced 2-digit mul/div on Stages 4-10
         const basicMul = stageId <= 3;
-        if (Math.random() < 0.58) {
+        if (rng() < 0.58) {
           const a = basicMul ? randInt(3, 9) : randInt(8, 19);
           const b = basicMul ? randInt(3, 9) : randInt(4, 9);
           answer = a * b;
@@ -1630,7 +1942,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           const d = randInt(4, hard ? 13 : 9);
           const q = randInt(7, hard ? 24 : 16);
           const dividend = d * q;
-          if (Math.random() < 0.5) {
+          if (rng() < 0.5) {
             const c = randInt(5, hard ? 28 : 18);
             answer = q + c;
             prompt = `${dividend} ÷ ${d} + ${c}`;
@@ -1659,7 +1971,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       const options = Array.from(optionsSet);
       for (let i = options.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(rng() * (i + 1));
         [options[i], options[j]] = [options[j], options[i]];
       }
 
@@ -1669,29 +1981,212 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     /* =========================================================================
      * 5. PERSISTENT PROGRESS & CORE GAME STATE
      * ========================================================================= */
-    let progress = {
-      playerName: SafeStorage.get('mtr_player_name', ''),
-      unlockedStage: Math.max(1, Math.min(10, parseInt(SafeStorage.get('mtr_unlocked_stage', '1'), 10) || 1)),
-      stageBest: SafeStorage.getJSON('mtr_stage_best', {}),
-      coins: Math.max(0, parseInt(SafeStorage.get('mtr_coins', '0'), 10) || 0),
-      upgrades: Object.assign({ engine: 0, turbo: 0, grip: 0 }, SafeStorage.getJSON('mtr_upgrades', {})),
-      selectedCarId: SafeStorage.get('mtr_selected_car', 'blaze')
+    const MAX_LEVEL = 50;
+    function xpToNext(level) { return 90 + (level - 1) * 45; }
+    function levelInfo(xp) {
+      let lv = 1, rem = Math.max(0, xp);
+      while (lv < MAX_LEVEL && rem >= xpToNext(lv)) { rem -= xpToNext(lv); lv++; }
+      return lv >= MAX_LEVEL ? { level: lv, cur: 1, need: 1 } : { level: lv, cur: rem, need: xpToNext(lv) };
+    }
+    function streakMultiplier(n) { return n >= 3 ? 2.0 : n === 2 ? 1.5 : 1.0; }
+
+    function dateKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate());
+    }
+
+    const ACHIEVEMENTS = [
+      { id: 'firstWin', icon: '🥇', test: (p) => p.stats.totalWins >= 1 },
+      { id: 'combo10', icon: '🔥', test: (p) => p.stats.maxCombo >= 10 },
+      { id: 'combo20', icon: '💥', test: (p) => p.stats.maxCombo >= 20 },
+      { id: 'perfect', icon: '🎯', manual: true },
+      { id: 'correct100', icon: '🧮', test: (p) => p.stats.totalCorrect >= 100 },
+      { id: 'correct500', icon: '🧠', test: (p) => p.stats.totalCorrect >= 500 },
+      { id: 'km20', icon: '🛣️', test: (p) => p.stats.totalDistM >= 20000 },
+      { id: 'allStages', icon: '👑', test: (p) => { for (let i = 1; i <= 10; i++) if (typeof p.stageBest[String(i)] !== 'number') return false; return true; } },
+      { id: 'endless3000', icon: '♾️', test: (p) => p.endlessBestDist >= 3000 },
+      { id: 'daily3', icon: '📅', test: (p) => p.daily.streak >= 3 },
+      { id: 'daily7', icon: '🌟', test: (p) => p.daily.streak >= 7 },
+      { id: 'streak3', icon: '🎩', test: (p) => p.winStreak >= 3 }
+    ];
+
+    const PRIZE_RULES = [
+      { car: 'neon', test: (p) => typeof p.stageBest['5'] === 'number' },
+      { car: 'prototype', test: (p) => typeof p.stageBest['10'] === 'number' },
+      { car: 'golden', test: (p) => p.daily.streak >= 7 || !!p.achievements.daily7 }
+    ];
+
+    const DEFAULT_CARS = ['blaze', 'viper', 'shield'];
+
+    function makeProfile(name) {
+      return {
+        playerName: name, xp: 0, coins: 0, winStreak: 0, unlockedStage: 1,
+        stageBest: {}, stageGhosts: {},
+        upgrades: { engine: 0, turbo: 0, grip: 0 },
+        selectedCarId: 'blaze', unlockedCars: DEFAULT_CARS.slice(),
+        daily: { lastWinDate: '', streak: 0, bestByDate: {} },
+        endlessBestDist: 0, endlessBestCombo: 0,
+        stats: { totalCorrect: 0, totalDistM: 0, totalWins: 0, maxCombo: 0 },
+        achievements: {}
+      };
+    }
+
+    function numClamp(v, min, max, def) {
+      v = Number(v);
+      if (!isFinite(v)) return def;
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function normalizeProfile(raw, name) {
+      const p = makeProfile(name);
+      if (!raw || typeof raw !== 'object') return p;
+      p.xp = Math.floor(numClamp(raw.xp, 0, 1e8, 0));
+      p.coins = Math.floor(numClamp(raw.coins, 0, 1e9, 0));
+      p.winStreak = Math.floor(numClamp(raw.winStreak, 0, 9999, 0));
+      p.unlockedStage = Math.floor(numClamp(raw.unlockedStage, 1, 10, 1));
+      for (let i = 1; i <= 10; i++) {
+        const k = String(i);
+        if (raw.stageBest && typeof raw.stageBest === 'object') {
+          const v = Number(raw.stageBest[k]);
+          if (isFinite(v) && v > 0 && v < 10000) p.stageBest[k] = v;
+        }
+        const g = raw.stageGhosts && raw.stageGhosts[k];
+        if (g && Array.isArray(g.d) && g.d.length > 1 && g.d.length < 3000 && g.d.every((n) => isFinite(Number(n)))) {
+          p.stageGhosts[k] = { t: numClamp(g.t, 1, 10000, 60), step: 0.5, len: STAGES[i - 1].lengthM, d: g.d.map(Number) };
+        }
+      }
+      const up = raw.upgrades || {};
+      ['engine', 'turbo', 'grip'].forEach((k) => { p.upgrades[k] = Math.floor(numClamp(up[k], 0, 5, 0)); });
+      const ids = CAR_CATALOG.map((c) => c.id);
+      if (Array.isArray(raw.unlockedCars)) {
+        raw.unlockedCars.forEach((id) => { if (ids.includes(id) && !p.unlockedCars.includes(id)) p.unlockedCars.push(id); });
+      }
+      p.selectedCarId = (typeof raw.selectedCarId === 'string' && p.unlockedCars.includes(raw.selectedCarId)) ? raw.selectedCarId : 'blaze';
+      const d = raw.daily || {};
+      p.daily.lastWinDate = /^\d{8}$/.test(String(d.lastWinDate)) ? String(d.lastWinDate) : '';
+      p.daily.streak = Math.floor(numClamp(d.streak, 0, 9999, 0));
+      if (d.bestByDate && typeof d.bestByDate === 'object') {
+        Object.keys(d.bestByDate).sort().slice(-14).forEach((k) => {
+          const v = Number(d.bestByDate[k]);
+          if (/^\d{8}$/.test(k) && isFinite(v) && v > 0) p.daily.bestByDate[k] = v;
+        });
+      }
+      p.endlessBestDist = Math.floor(numClamp(raw.endlessBestDist, 0, 1e7, 0));
+      p.endlessBestCombo = Math.floor(numClamp(raw.endlessBestCombo, 0, 1e6, 0));
+      const st = raw.stats || {};
+      p.stats.totalCorrect = Math.floor(numClamp(st.totalCorrect, 0, 1e9, 0));
+      p.stats.totalDistM = numClamp(st.totalDistM, 0, 1e10, 0);
+      p.stats.totalWins = Math.floor(numClamp(st.totalWins, 0, 1e7, 0));
+      p.stats.maxCombo = Math.floor(numClamp(st.maxCombo, 0, 1e6, 0));
+      if (raw.achievements && typeof raw.achievements === 'object') {
+        ACHIEVEMENTS.forEach((a) => { if (raw.achievements[a.id]) p.achievements[a.id] = Number(raw.achievements[a.id]) || 1; });
+      }
+      return p;
+    }
+
+    function b64enc(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+    function b64dec(b64) {
+      const bin = atob(String(b64).trim().replace(/\s+/g, ''));
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    const ProfileManager = {
+      profiles: {},
+      active: '',
+      load() {
+        const stored = SafeStorage.getJSON('mtr_profiles_v2', null);
+        if (stored && typeof stored === 'object') {
+          Object.keys(stored).slice(0, 40).forEach((k) => { this.profiles[k] = normalizeProfile(stored[k], k); });
+        }
+        if (!Object.keys(this.profiles).length) {
+          const legacyName = (SafeStorage.get('mtr_player_name', '') || '').trim().slice(0, 12);
+          if (legacyName) {
+            this.profiles[legacyName] = normalizeProfile({
+              unlockedStage: parseInt(SafeStorage.get('mtr_unlocked_stage', '1'), 10),
+              stageBest: SafeStorage.getJSON('mtr_stage_best', {}),
+              coins: parseInt(SafeStorage.get('mtr_coins', '0'), 10),
+              upgrades: SafeStorage.getJSON('mtr_upgrades', {}),
+              selectedCarId: SafeStorage.get('mtr_selected_car', 'blaze'),
+              unlockedCars: SafeStorage.get('mtr_proto_unlocked') === '1' ? DEFAULT_CARS.concat(['prototype']) : DEFAULT_CARS
+            }, legacyName);
+          }
+        }
+        let last = SafeStorage.get('mtr_last_active_player', '');
+        if (!last || !this.profiles[last]) last = Object.keys(this.profiles)[0] || '';
+        if (!last) {
+          last = 'TurboRacer';
+          this.profiles[last] = makeProfile(last);
+        }
+        this.active = last;
+        this.persist();
+        return this.profiles[last];
+      },
+      persist() {
+        SafeStorage.setJSON('mtr_profiles_v2', this.profiles);
+        SafeStorage.set('mtr_last_active_player', this.active);
+      },
+      find(name) {
+        const low = String(name).toLowerCase();
+        return Object.keys(this.profiles).find((k) => k.toLowerCase() === low) || null;
+      },
+      names() { return Object.keys(this.profiles); },
+      switchTo(name) {
+        const clean = String(name).trim().slice(0, 12);
+        let key = this.find(clean);
+        let created = false;
+        if (!key) {
+          key = clean;
+          this.profiles[key] = makeProfile(key);
+          created = true;
+        }
+        this.active = key;
+        progress = this.profiles[key];
+        this.persist();
+        return { key, created };
+      },
+      exportCode() {
+        return b64enc(JSON.stringify({ v: 1, app: 'math-turbo-rush', name: this.active, profile: progress }));
+      },
+      importCode(code) {
+        try {
+          const obj = JSON.parse(b64dec(code));
+          if (!obj || obj.app !== 'math-turbo-rush' || !obj.profile || typeof obj.profile !== 'object') return null;
+          let name = String(obj.name || obj.profile.playerName || '').trim().slice(0, 12);
+          if (!name) name = 'Imported';
+          const key = this.find(name) || name;
+          this.profiles[key] = normalizeProfile(obj.profile, key);
+          this.active = key;
+          progress = this.profiles[key];
+          this.persist();
+          return key;
+        } catch (e) {
+          return null;
+        }
+      }
     };
 
+    let progress = ProfileManager.load();
+
+    function refreshCarLocks() {
+      CAR_CATALOG.forEach((c) => { c.locked = !progress.unlockedCars.includes(c.id); });
+      if (progress.unlockedCars.indexOf(progress.selectedCarId) < 0) progress.selectedCarId = 'blaze';
+    }
+    refreshCarLocks();
+
     function getPlayerName() {
-      const n = (progress.playerName || '').trim();
-      return n.length > 0 ? n.slice(0, 12) : 'Racer #1';
+      const n = (progress.playerName || ProfileManager.active || '').trim();
+      return n.length > 0 ? n.slice(0, 12) : 'TurboRacer';
     }
 
     function saveProgress() {
-      if (progress.playerName) {
-        SafeStorage.set('mtr_player_name', progress.playerName);
-      }
-      SafeStorage.set('mtr_unlocked_stage', progress.unlockedStage);
-      SafeStorage.setJSON('mtr_stage_best', progress.stageBest);
-      SafeStorage.set('mtr_coins', progress.coins);
-      SafeStorage.setJSON('mtr_upgrades', progress.upgrades);
-      SafeStorage.set('mtr_selected_car', progress.selectedCarId);
+      ProfileManager.persist();
     }
 
     const canvas = document.getElementById('race-canvas');
@@ -1797,6 +2292,278 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       resStandingsBody: document.getElementById('res-standings-body'),
       resultActions: document.getElementById('result-actions')
     };
+
+    /* =========================================================================
+     * 5.5 PORTAL RELEASE MODULE: toasts, XP, achievements, daily, endless, career
+     * ========================================================================= */
+    const byId = (id) => document.getElementById(id);
+    const ui2 = {
+      nameClose: byId('name-close-btn'), chips: byId('profile-chips'), chipsTitle: byId('profile-chips-title'),
+      xpFill: byId('driver-xp-fill'), dailyCard: byId('daily-card'), endlessCard: byId('endless-card'), careerBtn: byId('career-btn'),
+      rewardBox: byId('reward-box'), careerModal: byId('career-modal'), careerClose: byId('career-close-btn'),
+      careerTitle: byId('career-title'), tabCareer: byId('tab-career'), tabTrophy: byId('tab-trophy'), careerBody: byId('career-body'),
+      toastStack: byId('toast-stack'), burstLayer: byId('burst-layer')
+    };
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showToast(icon, title, sub, silent) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span class="toast-icon">${icon}</span><span class="toast-text"><b>${esc(title)}</b><small>${esc(sub || '')}</small></span>`;
+      ui2.toastStack.appendChild(el);
+      while (ui2.toastStack.children.length > 4) ui2.toastStack.removeChild(ui2.toastStack.firstChild);
+      if (!silent) { try { SoundFX.unlockSound(); } catch (e) {} }
+      setTimeout(() => {
+        el.classList.add('out');
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 420);
+      }, 3600);
+    }
+
+    function spawnCoinBurst(n = 28) {
+      const glyphs = ['🪙', '🪙', '✨', '⭐'];
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-coin';
+        el.textContent = glyphs[i % glyphs.length];
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 120 + Math.random() * 260;
+        el.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(ang) * dist * 0.8 + 90}px`);
+        el.style.setProperty('--rot', `${Math.round(Math.random() * 540 - 270)}deg`);
+        el.style.animationDelay = `${Math.random() * 0.15}s`;
+        ui2.burstLayer.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 1700);
+      }
+    }
+
+    function addXp(amount) {
+      const before = levelInfo(progress.xp).level;
+      progress.xp += Math.max(0, Math.round(amount));
+      const after = levelInfo(progress.xp).level;
+      if (after > before) {
+        showToast('⬆️', t('levelUp', after), (t('rankTitles')[Math.min(9, Math.floor((after - 1) / 5))]) || '');
+        return { up: true, level: after };
+      }
+      return { up: false, level: after };
+    }
+
+    function checkAchievements(flags, silent) {
+      let changed = false;
+      ACHIEVEMENTS.forEach((a) => {
+        if (progress.achievements[a.id]) return;
+        const ok = a.manual ? !!(flags && flags[a.id]) : a.test(progress);
+        if (ok) {
+          progress.achievements[a.id] = Date.now();
+          changed = true;
+          showToast(a.icon, t('achUnlocked'), t('ach_' + a.id), silent);
+        }
+      });
+      PRIZE_RULES.forEach((r) => {
+        if (!progress.unlockedCars.includes(r.car) && r.test(progress)) {
+          progress.unlockedCars.push(r.car);
+          changed = true;
+          refreshCarLocks();
+          const car = CAR_CATALOG.find((c) => c.id === r.car);
+          showToast('🎁', t('carUnlocked'), getCarLoc(car).name, silent);
+        }
+      });
+      if (changed) saveProgress();
+    }
+
+    function effectiveDailyStreak() {
+      const d = progress.daily;
+      if (d.lastWinDate === dateKey() || d.lastWinDate === dateKey(-1)) return d.streak;
+      return 0;
+    }
+    function getDailyStageId() {
+      return 1 + Math.floor(mulberry32(parseInt(dateKey(), 10))() * 6);
+    }
+    function isEndlessUnlocked() {
+      return progress.unlockedStage >= 3 || typeof progress.stageBest['2'] === 'number';
+    }
+
+    function renderModeCards() {
+      const today = dateKey();
+      const d = progress.daily;
+      const streak = effectiveDailyStreak();
+      const done = d.lastWinDate === today;
+      const best = d.bestByDate[today];
+      let pips = '';
+      for (let i = 1; i <= 7; i++) pips += `<i class="${i <= streak ? 'on' : ''}">${i <= streak ? '✓' : ''}</i>`;
+      ui2.dailyCard.innerHTML = `<span class="mc-title">${t('dailyTitle')}</span>
+        <span class="mc-sub">${done ? t('dailyDone', typeof best === 'number' ? best.toFixed(2) : '--') : t('dailyTodo')}</span>
+        <span class="mc-pips">${pips}</span>
+        <span class="mc-sub">${t('dailyStreak', Math.min(streak, 7))}</span>`;
+
+      const unlocked = isEndlessUnlocked();
+      ui2.endlessCard.classList.toggle('locked', !unlocked);
+      ui2.endlessCard.innerHTML = `<span class="mc-title">${t('endlessTitle')}</span>
+        <span class="mc-sub">${unlocked ? t('endlessSubTxt', progress.endlessBestDist, progress.endlessBestCombo) : t('endlessLocked')}</span>`;
+
+      const n = ACHIEVEMENTS.filter((a) => progress.achievements[a.id]).length;
+      ui2.careerBtn.innerHTML = `<span class="mc-title">${t('careerBtnTitle')}</span><span class="mc-sub">${t('careerBtnSub', n)}</span>`;
+    }
+
+    function renderProfileChips() {
+      ui2.chipsTitle.textContent = t('profileChipsTitle');
+      ui2.chips.innerHTML = '';
+      ProfileManager.names().forEach((name) => {
+        const lv = levelInfo(ProfileManager.profiles[name].xp).level;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'p-chip' + (name === ProfileManager.active ? ' active' : '');
+        b.textContent = `${name} · Lv.${lv}`;
+        b.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); switchDriver(name); });
+        ui2.chips.appendChild(b);
+      });
+    }
+
+    function switchDriver(name) {
+      const res = ProfileManager.switchTo(name);
+      refreshCarLocks();
+      selectedStageId = progress.unlockedStage;
+      ui.nameModal.classList.remove('active');
+      renderStageSelect();
+      checkAchievements({}, true);
+      showToast(res.created ? '🆕' : '👤', t(res.created ? 'profileCreated' : 'profileLoaded'), res.key, true);
+    }
+
+    function applyNewLanguage() {
+      renderModeCards();
+      if (ui.nameModal.classList.contains('active')) renderProfileChips();
+      if (ui2.careerModal.classList.contains('active')) renderCareer();
+    }
+
+    let careerTab = 'career';
+    function openCareer() {
+      careerTab = 'career';
+      ui2.careerModal.classList.add('active');
+      renderCareer();
+    }
+    function closeCareer() { ui2.careerModal.classList.remove('active'); }
+
+    function renderCareer() {
+      ui2.careerTitle.textContent = t('careerTitle');
+      const unlockedCount = ACHIEVEMENTS.filter((a) => progress.achievements[a.id]).length;
+      ui2.tabCareer.textContent = t('tabCareer');
+      ui2.tabTrophy.textContent = t('tabTrophy', unlockedCount);
+      ui2.tabCareer.classList.toggle('active', careerTab === 'career');
+      ui2.tabTrophy.classList.toggle('active', careerTab === 'trophy');
+      if (careerTab === 'career') {
+        const li = levelInfo(progress.xp);
+        const title = t('rankTitles')[Math.min(9, Math.floor((li.level - 1) / 5))];
+        const pct = li.level >= MAX_LEVEL ? 100 : Math.round((li.cur / li.need) * 100);
+        const st = progress.stats;
+        ui2.careerBody.innerHTML = `
+          <div class="lv-head"><div class="lv-badge">Lv.${li.level}</div>
+            <div><div class="lv-title">${esc(title)}</div><div class="lv-name">👤 ${esc(getPlayerName())}</div></div></div>
+          <div class="xp-bar"><i style="width:${pct}%"></i></div>
+          <div class="xp-text">${li.level >= MAX_LEVEL ? t('maxLevel') : t('xpText', li.cur, li.need)}</div>
+          <div class="stat-grid">
+            <div class="stat-tile"><b>${st.totalCorrect.toLocaleString()}</b><span>${t('statCorrect')}</span></div>
+            <div class="stat-tile"><b>${(st.totalDistM / 1000).toFixed(2)}</b><span>${t('statKm')}</span></div>
+            <div class="stat-tile"><b>${st.totalWins.toLocaleString()}</b><span>${t('statWins')}</span></div>
+            <div class="stat-tile"><b>${st.maxCombo}x</b><span>${t('statCombo')}</span></div>
+            <div class="stat-tile"><b>${progress.endlessBestDist.toLocaleString()}</b><span>${t('statEndless')}</span></div>
+            <div class="stat-tile"><b>${effectiveDailyStreak()}</b><span>${t('statDaily')}</span></div>
+          </div>
+          <div class="save-box">
+            <div class="save-title">${t('saveTitle')}</div>
+            <textarea id="save-code" spellcheck="false" placeholder="${esc(t('savePlaceholder'))}"></textarea>
+            <div class="save-btns">
+              <button type="button" class="btn-secondary" id="save-export-btn">${t('exportBtn')}</button>
+              <button type="button" class="btn-secondary" id="save-import-btn">${t('importBtn')}</button>
+              <span class="save-status" id="save-status"></span>
+            </div>
+          </div>`;
+        const ta = ui2.careerBody.querySelector('#save-code');
+        const status = ui2.careerBody.querySelector('#save-status');
+        ['keydown', 'pointerdown', 'mousedown', 'touchstart'].forEach((ev) => ta.addEventListener(ev, (e) => e.stopPropagation()));
+        ui2.careerBody.querySelector('#save-export-btn').addEventListener('click', () => {
+          SoundFX.unlock(); SoundFX.click();
+          ta.value = ProfileManager.exportCode();
+          status.classList.remove('err');
+          status.textContent = t('exportOkNoCopy');
+          try {
+            Promise.resolve(copyTextToClipboard(ta.value)).then((ok) => { if (ok !== false) status.textContent = t('exportOk'); }).catch(() => {});
+          } catch (e) {}
+        });
+        ui2.careerBody.querySelector('#save-import-btn').addEventListener('click', () => {
+          SoundFX.unlock(); SoundFX.click();
+          const key = ProfileManager.importCode(ta.value);
+          if (!key) { status.classList.add('err'); status.textContent = t('importFail'); return; }
+          refreshCarLocks();
+          selectedStageId = progress.unlockedStage;
+          renderStageSelect();
+          renderCareer();
+          const st2 = ui2.careerBody.querySelector('#save-status');
+          if (st2) st2.textContent = t('importOk', key);
+        });
+      } else {
+        const cards = ACHIEVEMENTS.map((a) => {
+          const on = !!progress.achievements[a.id];
+          return `<div class="trophy ${on ? 'on' : ''}"><div class="tr-ico">${on ? a.icon : '🔒'}</div>
+            <div class="tr-name">${t('ach_' + a.id)}</div><div class="tr-desc">${t('achd_' + a.id)}</div></div>`;
+        }).join('');
+        const prizes = [['neon', 'prizeNeon'], ['prototype', 'prizeProto'], ['golden', 'prizeGolden']].map(([id, k]) => {
+          const car = CAR_CATALOG.find((c) => c.id === id);
+          const on = progress.unlockedCars.includes(id);
+          return `<div class="prize-chip ${on ? 'on' : ''}">${on ? '✅' : '🔒'} ${esc(getCarLoc(car).name)}<br>${on ? '' : t(k)}</div>`;
+        }).join('');
+        ui2.careerBody.innerHTML = `<div class="trophy-grid">${cards}</div>
+          <div class="sec-mini">${t('prizeTitle')}</div><div class="prize-row">${prizes}</div>`;
+      }
+    }
+
+    function renderRewardBox(r) {
+      const li = levelInfo(progress.xp);
+      const pct = li.level >= MAX_LEVEL ? 100 : Math.round((li.cur / li.need) * 100);
+      const chips = [`<span class="rw-chip coin">+${r.coins.toLocaleString()} 🪙</span>`, `<span class="rw-chip xp">+${r.xp} XP</span>`];
+      if (r.win && r.streakN > 0) chips.push(`<span class="rw-chip fire">${t('rwStreak', r.streakN, r.streakMult.toFixed(1))}</span>`);
+      if (r.dailyBonus) chips.push(`<span class="rw-chip fire">${t('rwDaily')}</span>`);
+      if (r.newPb) chips.push(`<span class="rw-chip pb">${t('rwPb')}</span>`);
+      if (r.levelUp) chips.push(`<span class="rw-chip lv">${t('rwLevelUp', li.level)}</span>`);
+      const title = (t('rankTitles')[Math.min(9, Math.floor((li.level - 1) / 5))]) || '';
+      ui2.rewardBox.innerHTML = `<div class="rw-chest">${r.win ? '🎁' : '📦'}</div>
+        <div class="rw-main"><div class="rw-title">${t('rewardChest')}</div>
+        <div class="rw-chips">${chips.join('')}</div>
+        <div class="rw-xpbar"><i style="width:${pct}%"></i></div>
+        <div class="rw-lv">Lv.${li.level} ${esc(title)} · ${li.level >= MAX_LEVEL ? t('maxLevel') : t('xpText', li.cur, li.need)}</div></div>`;
+      ui2.rewardBox.classList.remove('visible');
+      void ui2.rewardBox.offsetWidth;
+      ui2.rewardBox.classList.add('visible');
+    }
+
+    function ghostDistAt(g, tSec) {
+      const step = g.step || 0.5;
+      const f = Math.max(0, tSec) / step;
+      const i = Math.floor(f);
+      if (i >= g.d.length - 1) {
+        const last = g.d[g.d.length - 1];
+        const lastT = (g.d.length - 1) * step;
+        if (tSec >= g.t) return g.len;
+        if (tSec <= lastT) return last;
+        return last + (g.len - last) * ((tSec - lastT) / Math.max(0.01, g.t - lastT));
+      }
+      return g.d[i] + (g.d[i + 1] - g.d[i]) * (f - i);
+    }
+
+    function calculateEndlessPercentile(distM) {
+      const z = (distM - 1800) / 1000;
+      return Number(Math.max(1, Math.min(99.9, 100 / (1 + Math.exp(-1.702 * z)))).toFixed(1));
+    }
+
+    function makeEndlessStage() {
+      return {
+        id: 0, name: 'Endless Highway', lengthM: 20000, tag: 'ENDLESS', desc: '',
+        aiSpeedScale: 1, aiCadenceScale: 1, aiErrorScale: 1, dragMult: 1.05,
+        hazardIntervalSec: 12, startSprint: false, endSprint: false, mathProfile: 'endless', coinBonus: 0,
+        theme: STAGES[4].theme
+      };
+    }
 
     const celebCtx = ui.celebrationCanvas.getContext('2d');
     let lastPosterDataUrl = '';
@@ -2051,14 +2818,16 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
       renderStageSelect();
       if (ui.garageScreen.classList.contains('active')) renderGarage();
+      applyNewLanguage();
     }
 
-    function openNameModal(prefill = true) {
+    function openNameModal() {
       ui.nameModalTitle.textContent = t('nameTitle');
       ui.nameModalDesc.textContent = t('nameDesc');
       ui.playerNameInput.placeholder = t('namePlaceholder');
       ui.saveNameBtn.textContent = t('nameSaveBtn');
-      ui.playerNameInput.value = prefill ? (progress.playerName || '') : '';
+      ui.playerNameInput.value = '';
+      renderProfileChips();
       ui.nameModal.classList.add('active');
       setTimeout(() => { try { ui.playerNameInput.focus(); } catch (e) {} }, 80);
     }
@@ -2067,13 +2836,16 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.unlock();
       SoundFX.click();
       const raw = (ui.playerNameInput.value || '').trim().slice(0, 12);
-      const finalName = raw.length > 0 ? raw : 'Racer #1';
-      progress.playerName = finalName;
-      SafeStorage.set('mtr_player_name', finalName);
-      ui.nameModal.classList.remove('active');
-      renderStageSelect();
+      if (!raw) { ui.nameModal.classList.remove('active'); return; }
+      switchDriver(raw);
     }
 
+    let gameMode = 'stage'; // 'stage' | 'daily' | 'endless'
+    let endlessTimeLeft = 30;
+    let endlessCorrect = 0;
+    let ghostRec = [];
+    let ghostNext = 0.5;
+    let pbGhost = null;
     let selectedStageId = progress.unlockedStage;
     let currentStage = STAGES[selectedStageId - 1];
     let gameState = 'menu'; // 'menu' | 'countdown' | 'racing' | 'finished'
@@ -2108,7 +2880,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
     function buildSceneryForStage(stage) {
       sceneryProps = [];
-      for (let m = 40; m <= stage.lengthM + 200; m += 38) {
+      for (let m = 40; m <= Math.min(stage.lengthM, 16000) + 200; m += 38) {
         sceneryProps.push({ distM: m, side: -1, type: stage.theme.prop, size: 15 + ((m * 13) % 13) });
         sceneryProps.push({ distM: m + 19, side: 1, type: stage.theme.prop, size: 15 + ((m * 17) % 13) });
       }
@@ -2154,7 +2926,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     }
 
     function renderStageSelect() {
-      ui.playerGreetText.textContent = t('hiDriver', getPlayerName());
+      const myLv = levelInfo(progress.xp);
+      ui.playerGreetText.textContent = t('driverLabel', getPlayerName(), myLv.level);
+      ui2.xpFill.style.width = (myLv.level >= MAX_LEVEL ? 100 : Math.round((myLv.cur / myLv.need) * 100)) + '%';
+      renderModeCards();
       ui.stageCoinsPill.textContent = `🪙 ${progress.coins.toLocaleString()}`;
       ui.championCrownPill.classList.toggle('visible', isAllStagesCleared());
 
@@ -2222,19 +2997,20 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         card.className = 'car-card' + (car.id === progress.selectedCarId ? ' selected' : '') + (car.locked ? ' locked' : '');
         card.innerHTML = `
           <span class="selected-tag">${t('selectedTag')}</span>
-          ${car.locked ? `<span class="locked-tag">${t('lockedAdTag')}</span>` : ''}
+          ${car.locked ? `<span class="locked-tag">${car.id === 'prototype' ? t('lockedAdTag') : t('lockedTag_' + car.id)}</span>` : ''}
           <canvas class="car-preview-canvas" width="96" height="128"></canvas>
           <div class="car-name">${carLoc.name}</div>
           <div class="car-role" style="color:${car.roleColor}">${carLoc.role}</div>
           <div class="car-perk">${carLoc.perk}</div>
         `;
         const pCtx = card.querySelector('canvas').getContext('2d');
-        drawCar(pCtx, 48, 64, 52, 70, car, { flameTier: car.id === 'viper' ? 3 : car.id === 'prototype' ? 3 : 1, flameIntensity: 0.72 });
+        drawCar(pCtx, 48, 64, 52, 70, car, { flameTier: ['viper', 'prototype', 'neon', 'golden'].includes(car.id) ? 3 : 1, flameIntensity: 0.72 });
 
         card.addEventListener('click', () => {
           SoundFX.unlock();
           if (car.locked) {
-            triggerRewardAdUnlock();
+            if (car.id === 'prototype') triggerRewardAdUnlock();
+            else showToast('🔒', carLoc.name, t('hint_' + car.id), true);
             return;
           }
           SoundFX.click();
@@ -2286,9 +3062,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.click();
       PlatformSDK.onWatchRewardAd((rewarded) => {
         if (rewarded) {
-          const proto = CAR_CATALOG.find((c) => c.id === 'prototype');
-          proto.locked = false;
-          SafeStorage.set('mtr_proto_unlocked', '1');
+          if (!progress.unlockedCars.includes('prototype')) progress.unlockedCars.push('prototype');
+          refreshCarLocks();
           progress.selectedCarId = 'prototype';
           saveProgress();
           SoundFX.unlockSound();
@@ -2407,15 +3182,22 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       setGear(activeGear >= 3 ? 1 : activeGear + 1, true);
     }
 
-    function startRace(stageId = selectedStageId) {
+    function startRace(stageId = selectedStageId, mode = 'stage') {
       SoundFX.unlock();
       SoundFX.click();
       SoundFX.startEngine();
       stopCelebration();
       PlatformSDK.onGameStart();
 
-      selectedStageId = stageId;
-      currentStage = STAGES[selectedStageId - 1];
+      gameMode = mode;
+      if (mode === 'daily') {
+        currentStage = STAGES[getDailyStageId() - 1];
+      } else if (mode === 'endless') {
+        currentStage = makeEndlessStage();
+      } else {
+        selectedStageId = stageId;
+        currentStage = STAGES[selectedStageId - 1];
+      }
       buildSceneryForStage(currentStage);
 
       activeGear = 1;
@@ -2438,8 +3220,20 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         finishTimeSec: null, swayPhase: 0
       };
 
+      ghostRec = [0];
+      ghostNext = 0.5;
+      pbGhost = null;
+      if (mode === 'stage') {
+        const g = progress.stageGhosts[String(currentStage.id)];
+        if (g && Array.isArray(g.d) && g.d.length > 1) pbGhost = g;
+      }
+      ui.pinGhost.classList.toggle('visible', !!pbGhost);
+      if (pbGhost) showToast('👻', t('ghostTitle'), t('ghostHint', Number(pbGhost.t).toFixed(2)), true);
+      endlessTimeLeft = 30;
+      endlessCorrect = 0;
+
       const aiLanes = [0, 2, 3];
-      aiCars = AI_BASE_PROFILES.map((prof, idx) => ({
+      aiCars = (mode === 'endless' ? [] : AI_BASE_PROFILES).map((prof, idx) => ({
         name: prof.name,
         carName: prof.carName,
         isPlayer: false,
@@ -2456,7 +3250,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         finishTimeSec: null, swayPhase: idx * 2.1
       }));
 
-      ui.hudStageLabel.textContent = `STAGE ${currentStage.id} • ${currentStage.name.toUpperCase()}`;
+      ui.hudStageLabel.textContent = mode === 'endless' ? t('endlessLabel')
+        : mode === 'daily' ? `${t('dailyTag')} • ${currentStage.name.toUpperCase()}`
+        : `STAGE ${currentStage.id} • ${currentStage.name.toUpperCase()}`;
+      ui.pinAis.forEach((pin) => { pin.style.display = mode === 'endless' ? 'none' : ''; });
+      ui.hudRank.parentElement.style.display = mode === 'endless' ? 'none' : '';
       ui.pinPlayer.style.background = carSpec.bodyColor;
       aiCars.forEach((ai, i) => { ui.pinAis[i].style.background = ai.spec.pinColor; });
 
@@ -2488,7 +3286,16 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     }
 
     function loadNextQuestion() {
-      currentQuestion = generateQuestionForGear(activeGear, currentStage.id);
+      if (gameMode === 'daily') {
+        rng = mulberry32(parseInt(dateKey(), 10) * 31 + (player ? player.totalAnswered : 0) * 9973 + activeGear * 131);
+        currentQuestion = generateQuestionForGear(activeGear, currentStage.id);
+        rng = Math.random;
+      } else if (gameMode === 'endless') {
+        const qStage = Math.max(2, Math.min(9, 2 + Math.floor((player ? player.distM : 0) / 700)));
+        currentQuestion = generateQuestionForGear(activeGear, qStage);
+      } else {
+        currentQuestion = generateQuestionForGear(activeGear, currentStage.id);
+      }
       ui.questionText.textContent = `${currentQuestion.prompt} = ?`;
       ui.mathConsole.classList.remove('lv1', 'lv2', 'lv3', 'stalled');
       ui.tierBadge.classList.remove('lv1', 'lv2', 'lv3');
@@ -2531,6 +3338,16 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         player.correctCount++;
         player.combo++;
         if (player.combo > player.bestCombo) player.bestCombo = player.combo;
+        progress.stats.totalCorrect++;
+        if (player.combo > progress.stats.maxCombo) progress.stats.maxCombo = player.combo;
+        if (gameMode === 'endless') {
+          endlessCorrect++;
+          if (endlessCorrect % 5 === 0) {
+            endlessTimeLeft += 5;
+            spawnFloatingText(t('endlessPlus'), '#4ade80', 26, -100);
+          }
+        }
+        checkAchievements();
         player.timeSinceAnswer = 0;
 
         // Dodge active roadblock if one is ahead!
@@ -2690,6 +3507,19 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (gameState === 'racing') {
         raceElapsedSec += dt;
         const trackLen = currentStage.lengthM;
+        if (gameMode === 'stage') {
+          while (raceElapsedSec >= ghostNext) { ghostRec.push(Math.round(player.distM)); ghostNext += 0.5; }
+        }
+        if (gameMode === 'endless') {
+          endlessTimeLeft -= dt;
+          if (endlessTimeLeft <= 0) {
+            endlessTimeLeft = 0;
+            player.finishTimeSec = raceElapsedSec;
+            updateHud();
+            finishEndless();
+            return;
+          }
+        }
 
         // Player Physics
         player.timeSinceAnswer += dt;
@@ -2719,6 +3549,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         }
 
         player.distM += (player.speedKmh / METERS_TO_KMH_FACTOR) * dt;
+        progress.stats.totalDistM += (player.speedKmh / METERS_TO_KMH_FACTOR) * dt;
         player.swayPhase += dt * 3.2;
         spawnCarParticles(player, true);
 
@@ -2811,7 +3642,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         SoundFX.updateEngine(player.speedKmh, true);
 
-        if (player.distM >= trackLen) {
+        if (gameMode !== 'endless' && player.distM >= trackLen) {
           player.distM = trackLen;
           player.finishTimeSec = raceElapsedSec;
           finishRace();
@@ -2839,6 +3670,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.hazardAlert.classList.remove('visible');
       SoundFX.updateEngine(0, false);
 
+      ui.toggleStandingsBtn.style.display = '';
       const trackLen = currentStage.lengthM;
       const playerName = getPlayerName();
       const allRacers = [player, ...aiCars].map((r) => {
@@ -2872,28 +3704,62 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const prStr = prVal.toFixed(1);
 
       const isCleared = playerRank === 1;
-      const isGrandChampionWin = isCleared && currentStage.id === 10;
+      const isGrandChampionWin = isCleared && currentStage.id === 10 && gameMode === 'stage';
       const showVictoryCelebration = isCleared;
 
       const award = getStageAward(currentStage.id);
       const curLoc = getStageLoc(currentStage);
       const carLoc = getCarLoc(player.spec);
 
-      // Coin rewards
+      // Rewards: coins + XP + win-streak multiplier + daily bonus + PB ghost
       const rankCoinMult = playerRank === 1 ? 1.0 : playerRank === 2 ? 0.65 : playerRank === 3 ? 0.45 : 0.35;
-      const coinsEarned = Math.round(currentStage.coinBonus * rankCoinMult + player.correctCount * 8);
-      progress.coins += coinsEarned;
+      const rankXp = playerRank === 1 ? 130 : playerRank === 2 ? 80 : playerRank === 3 ? 50 : 30;
+      progress.winStreak = isCleared ? (progress.winStreak || 0) + 1 : 0;
+      const streakMult = isCleared ? streakMultiplier(progress.winStreak) : 1;
+      const baseCoins = currentStage.coinBonus * rankCoinMult + player.correctCount * 8;
+      const baseXp = rankXp + player.correctCount * 3 + (accuracy >= 90 ? 40 : accuracy >= 75 ? 20 : 0) + Math.round(prVal / 4);
+      let coinsEarned = Math.round(baseCoins * streakMult);
+      const xpEarned = Math.round(baseXp * streakMult);
+      let dailyBonus = false;
+      let dailyStreakNow = 0;
+      let newPb = false;
+      const todayKey = dateKey();
+      if (isCleared) progress.stats.totalWins++;
 
-      if (isCleared) {
+      if (gameMode === 'daily' && isCleared) {
+        const dd = progress.daily;
+        if (dd.lastWinDate !== todayKey) {
+          dailyBonus = true;
+          dd.streak = dd.lastWinDate === dateKey(-1) ? dd.streak + 1 : 1;
+          dd.lastWinDate = todayKey;
+          coinsEarned *= 2;
+        }
+        dailyStreakNow = dd.streak;
+        const prevDaily = dd.bestByDate[todayKey];
+        if (typeof prevDaily !== 'number' || player.finishTimeSec < prevDaily) {
+          dd.bestByDate[todayKey] = Number(player.finishTimeSec.toFixed(2));
+        }
+        Object.keys(dd.bestByDate).sort().slice(0, -14).forEach((k) => { delete dd.bestByDate[k]; });
+      }
+
+      progress.coins += coinsEarned;
+      const lvRes = addXp(xpEarned);
+
+      if (isCleared && gameMode === 'stage') {
         const key = String(currentStage.id);
         const prevBest = progress.stageBest[key];
         if (typeof prevBest !== 'number' || player.finishTimeSec < prevBest) {
           progress.stageBest[key] = Number(player.finishTimeSec.toFixed(2));
+          newPb = true;
+          if (ghostRec.length > 1) {
+            progress.stageGhosts[key] = { t: Number(player.finishTimeSec.toFixed(2)), step: 0.5, len: trackLen, d: ghostRec.slice() };
+          }
         }
         if (currentStage.id < 10 && progress.unlockedStage < currentStage.id + 1) {
           progress.unlockedStage = currentStage.id + 1;
         }
       }
+      checkAchievements({ perfect: isCleared && accuracy === 100 && player.totalAnswered >= 8 });
       saveProgress();
 
       const score = Math.round((5 - Math.min(4, playerRank)) * 1000 + player.correctCount * 120 + accuracy * 10 + topSpeedRounded * 3);
@@ -2902,7 +3768,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       // Banner feedback (10-Stage Championship Unlock)
       ui.resBannerMsg.className = 'result-banner-msg ' + (isGrandChampionWin ? 'champion' : isCleared ? 'cleared' : 'failed');
-      if (isGrandChampionWin) {
+      if (gameMode === 'daily' && isCleared) {
+        ui.resBannerMsg.textContent = t('resDaily', dailyStreakNow, dailyBonus);
+      } else if (isGrandChampionWin) {
         ui.resBannerMsg.textContent = t('resGrandChamp', playerName);
       } else if (isCleared) {
         ui.resBannerMsg.textContent = t('resCleared', currentStage.id);
@@ -2951,6 +3819,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.resRankTitle.textContent = rankLabel;
       ui.resRankTitle.style.color = playerRank === 1 ? '#facc15' : playerRank === 2 ? '#e2e8f0' : playerRank === 3 ? '#fb923c' : '#94a3b8';
       ui.resStageSub.textContent = t('resSub', playerName, currentStage.id, curLoc.name, trackLen.toLocaleString());
+      if (gameMode === 'daily') ui.resStageSub.textContent = t('dailyTag') + ' • ' + ui.resStageSub.textContent;
       ui.resCarDot.style.background = player.spec.bodyColor;
       ui.resCarName.textContent = carLoc.name;
 
@@ -2961,6 +3830,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.resPercentileText.textContent = t('beatGlobal', prStr);
       ui.resPercentileFill.style.width = '0%';
       ui.resCoinsEarned.textContent = t('coinsEarned', coinsEarned, progress.coins.toLocaleString());
+      renderRewardBox({ win: isCleared, coins: coinsEarned, xp: xpEarned, streakN: progress.winStreak, streakMult, dailyBonus, newPb, levelUp: lvRes.up });
 
       // Pure offline score text (zero external links)
       lastShareText = t('shareText', currentStage.id, curLoc.name, playerName, carLoc.name, rankLabel, finishTimeStr, avgStr, accuracy, player.bestCombo, prStr);
@@ -2977,7 +3847,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       // Action Buttons
       ui.resultActions.innerHTML = '';
-      if (isCleared && currentStage.id < 10) {
+      if (gameMode === 'stage' && isCleared && currentStage.id < 10) {
         const nextBtn = document.createElement('button');
         nextBtn.type = 'button';
         nextBtn.className = 'btn-primary';
@@ -2989,14 +3859,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         retryBtn.type = 'button';
         retryBtn.className = 'btn-secondary';
         retryBtn.textContent = t('retryBtn');
-        retryBtn.addEventListener('click', () => startRace(currentStage.id));
+        retryBtn.addEventListener('click', () => startRace(currentStage.id, gameMode));
         ui.resultActions.appendChild(retryBtn);
       } else {
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'btn-primary';
         retryBtn.textContent = isGrandChampionWin ? t('replay10Btn') : t('retryBtn');
-        retryBtn.addEventListener('click', () => startRace(currentStage.id));
+        retryBtn.addEventListener('click', () => startRace(currentStage.id, gameMode));
         ui.resultActions.appendChild(retryBtn);
       }
 
@@ -3025,7 +3895,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         stopCelebration();
         gameState = 'menu';
         player = null;
-        if (isCleared && currentStage.id < 10) selectedStageId = currentStage.id + 1;
+        if (gameMode === 'stage' && isCleared && currentStage.id < 10) selectedStageId = currentStage.id + 1;
         renderStageSelect();
         showScreen('stage');
       });
@@ -3033,9 +3903,87 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       setTimeout(() => {
         showScreen('result');
+        if (isCleared) spawnCoinBurst(30);
         requestAnimationFrame(() => {
           ui.resPercentileFill.style.width = `${Math.min(100, prVal)}%`;
         });
+      }, 480);
+    }
+
+    function finishEndless() {
+      gameState = 'finished';
+      setButtonsEnabled(false);
+      ui.hazardAlert.classList.remove('visible');
+      SoundFX.updateEngine(0, false);
+
+      const playerName = getPlayerName();
+      const carLoc = getCarLoc(player.spec);
+      const dist = Math.floor(player.distM);
+      const accuracy = player.totalAnswered > 0 ? Math.round((player.correctCount / player.totalAnswered) * 100) : 0;
+      const timeStr = player.finishTimeSec.toFixed(1);
+      const avgStr = (player.finishTimeSec / Math.max(1, player.correctCount)).toFixed(2);
+      const newBest = dist > progress.endlessBestDist;
+      if (newBest) progress.endlessBestDist = dist;
+      if (player.bestCombo > progress.endlessBestCombo) progress.endlessBestCombo = player.bestCombo;
+
+      const coinsEarned = Math.round(dist / 9 + player.correctCount * 5);
+      const xpEarned = Math.round(dist / 22 + player.correctCount * 2.5 + 25);
+      progress.coins += coinsEarned;
+      const lvRes = addXp(xpEarned);
+      checkAchievements();
+      saveProgress();
+
+      const prVal = calculateEndlessPercentile(dist);
+      const prStr = prVal.toFixed(1);
+      SoundFX.finish(dist >= 1500);
+      PlatformSDK.onGameOver(dist, 1);
+
+      ui.resBannerMsg.className = 'result-banner-msg ' + (newBest ? 'champion' : 'cleared');
+      ui.resBannerMsg.textContent = t('endlessEnd', dist, newBest);
+      ui.awardTauntBox.classList.remove('visible');
+      ui.posterWrap.classList.remove('visible');
+      ui.togglePosterBtn.classList.remove('active');
+      ui.togglePosterBtn.style.display = 'none';
+      ui.savePosterBtn.style.display = 'none';
+      ui.standingsWrap.classList.remove('visible');
+      ui.toggleStandingsBtn.style.display = 'none';
+      lastPosterDataUrl = '';
+      if (newBest) startCelebration(); else stopCelebration();
+
+      ui.resRankTitle.textContent = `♾️ ${dist.toLocaleString()}m`;
+      ui.resRankTitle.style.color = '#facc15';
+      ui.resStageSub.textContent = t('endlessSub', playerName);
+      ui.resCarDot.style.background = player.spec.bodyColor;
+      ui.resCarName.textContent = carLoc.name;
+      ui.resTime.textContent = `${timeStr}s`;
+      ui.resTopSpeed.textContent = `${avgStr}s`;
+      ui.resAccuracy.textContent = `${accuracy}%`;
+      ui.resMaxCombo.textContent = `${player.bestCombo}x`;
+      ui.resPercentileText.textContent = t('beatGlobal', prStr);
+      ui.resPercentileFill.style.width = '0%';
+      ui.resCoinsEarned.textContent = t('coinsEarned', coinsEarned, progress.coins.toLocaleString());
+      renderRewardBox({ win: dist >= 1500, coins: coinsEarned, xp: xpEarned, streakN: 0, streakMult: 1, dailyBonus: false, newPb: newBest, levelUp: lvRes.up });
+
+      lastShareText = t('shareEndless', playerName, carLoc.name, dist, timeStr, accuracy, player.bestCombo, prStr);
+      resetShareButtonState();
+
+      ui.resultActions.innerHTML = '';
+      const mk = (label, cls, fn) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = cls;
+        b.textContent = label;
+        b.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); stopCelebration(); fn(); });
+        ui.resultActions.appendChild(b);
+      };
+      mk(t('retryBtn'), 'btn-primary', () => startRace(0, 'endless'));
+      mk(t('garageUpgradeBtn'), 'btn-secondary', () => { gameState = 'menu'; player = null; renderGarage(); showScreen('garage'); });
+      mk(t('stagesBtn'), 'btn-secondary', () => { gameState = 'menu'; player = null; renderStageSelect(); showScreen('stage'); });
+
+      setTimeout(() => {
+        showScreen('result');
+        spawnCoinBurst(newBest ? 34 : 20);
+        requestAnimationFrame(() => { ui.resPercentileFill.style.width = `${Math.min(100, prVal)}%`; });
       }, 480);
     }
 
@@ -3097,11 +4045,21 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (!player) return;
       const trackLen = currentStage.lengthM;
       const clampedDist = Math.min(trackLen, Math.max(0, player.distM));
-      const pct = (clampedDist / trackLen) * 100;
+      let pct = (clampedDist / trackLen) * 100;
 
-      ui.hudDistance.textContent = `${Math.floor(clampedDist).toLocaleString()}m / ${trackLen.toLocaleString()}m`;
+      if (gameMode === 'endless') {
+        pct = Math.min(100, (endlessTimeLeft / 30) * 100);
+        ui.hudDistance.textContent = `⏱ ${Math.max(0, endlessTimeLeft).toFixed(1)}s • ${Math.floor(player.distM).toLocaleString()}m`;
+        ui.hudDistance.style.color = endlessTimeLeft < 8 ? '#f87171' : '';
+      } else {
+        ui.hudDistance.style.color = '';
+        ui.hudDistance.textContent = `${Math.floor(clampedDist).toLocaleString()}m / ${trackLen.toLocaleString()}m`;
+      }
       ui.minimapFill.style.width = `${pct}%`;
       ui.pinPlayer.style.left = `${pct}%`;
+      if (pbGhost) {
+        ui.pinGhost.style.left = `${Math.min(100, Math.max(0, (ghostDistAt(pbGhost, raceElapsedSec) / trackLen) * 100))}%`;
+      }
       aiCars.forEach((ai, i) => {
         ui.pinAis[i].style.left = `${Math.min(100, Math.max(0, (ai.distM / trackLen) * 100))}%`;
       });
@@ -3332,7 +4290,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ctx.font = '900 18px ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(248, 250, 252, 0.34)';
-      for (let dm = 250; dm < trackLen; dm += 250) {
+      for (let dm = Math.max(250, Math.floor((camDistM - 150) / 250) * 250); dm < Math.min(trackLen, camDistM + 1400); dm += 250) {
         const sy = m.playerScreenY - (dm - camDistM) * m.pxPerMeter;
         if (sy > -40 && sy < h + 40) {
           ctx.fillRect(m.roadX + 8, sy, m.roadW - 16, 2);
@@ -3482,6 +4440,21 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           ctx.fillStyle = ai.spec.pinColor;
           ctx.fillText(ai.name, sx, sy - carH * 0.5 - 12);
         });
+
+        if (pbGhost) {
+          const gDist = ghostDistAt(pbGhost, raceElapsedSec);
+          const gy = m.playerScreenY - (gDist - camDistM) * m.pxPerMeter;
+          if (gy > -120 && gy < h + 120) {
+            const gx = m.roadX + m.laneW * (player.laneIndex + 0.5) + m.laneW * 0.24;
+            drawCar(ctx, gx, gy, carW, carH, player.spec, { ghost: true, bouncePhase: aiBounce });
+            ctx.font = '900 11px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(8, 47, 73, 0.85)';
+            ctx.beginPath(); ctx.roundRect(gx - 23, gy + carH * 0.5 + 6, 46, 17, 8); ctx.fill();
+            ctx.fillStyle = '#7dd3fc';
+            ctx.fillText('👻 PB', gx, gy + carH * 0.5 + 18);
+          }
+        }
 
         const px = m.roadX + m.laneW * (player.laneIndex + 0.5) + Math.sin(player.swayPhase) * 2.5;
         const wheelieAmt = player.wheelieTimer > 0 ? Math.sin((player.wheelieTimer / 0.65) * Math.PI) : 0;
@@ -3647,13 +4620,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
       ui.resetProgressBtn.classList.remove('confirming');
       ui.resetProgressBtn.textContent = t('resetProgress');
-      ['mtr_player_name', 'mtr_unlocked_stage', 'mtr_stage_best', 'mtr_coins', 'mtr_upgrades', 'mtr_selected_car', 'mtr_proto_unlocked'].forEach((k) => SafeStorage.remove(k));
-      CAR_CATALOG.find((c) => c.id === 'prototype').locked = true;
-      progress = { playerName: '', unlockedStage: 1, stageBest: {}, coins: 0, upgrades: { engine: 0, turbo: 0, grip: 0 }, selectedCarId: 'blaze' };
+      const keepName = ProfileManager.active;
+      ProfileManager.profiles[keepName] = makeProfile(keepName);
+      progress = ProfileManager.profiles[keepName];
+      refreshCarLocks();
       selectedStageId = 1;
+      saveProgress();
       SoundFX.click();
       renderStageSelect();
-      openNameModal(false);
     });
 
     ui.langBtn.addEventListener('click', () => {
@@ -3740,6 +4714,25 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       document.body.removeChild(a);
     });
 
+    ui2.nameClose.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); ui.nameModal.classList.remove('active'); });
+    ui.nameModal.addEventListener('click', (e) => { if (e.target === ui.nameModal) ui.nameModal.classList.remove('active'); });
+    ui2.dailyCard.addEventListener('click', () => { SoundFX.unlock(); startRace(0, 'daily'); });
+    ui2.endlessCard.addEventListener('click', () => {
+      SoundFX.unlock();
+      if (!isEndlessUnlocked()) { SoundFX.click(); showToast('🔒', t('endlessTitle'), t('endlessLockedHint'), true); return; }
+      startRace(0, 'endless');
+    });
+    ui2.careerBtn.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); openCareer(); });
+    ui2.careerClose.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); closeCareer(); });
+    ui2.careerModal.addEventListener('click', (e) => { if (e.target === ui2.careerModal) closeCareer(); });
+    ui2.tabCareer.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); careerTab = 'career'; renderCareer(); });
+    ui2.tabTrophy.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); careerTab = 'trophy'; renderCareer(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { ui.nameModal.classList.remove('active'); closeCareer(); }
+    });
+    window.addEventListener('pagehide', saveProgress);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
+
     let lastTs = performance.now();
     function gameLoop(now) {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
@@ -3750,10 +4743,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       requestAnimationFrame(gameLoop);
     }
 
+    // Frictionless start: lastActivePlayer (or default TurboRacer) is already loaded -> straight to main menu.
     applyLanguage();
-    if (!progress.playerName) {
-      openNameModal(false);
-    }
+    checkAchievements({}, true);
 
     requestAnimationFrame(gameLoop);
 
