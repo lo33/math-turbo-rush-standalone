@@ -434,6 +434,37 @@ textarea, input { -webkit-user-select: text; user-select: text; }
 .hud-restart-btn { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; cursor: pointer; pointer-events: auto; transition: transform 0.1s ease, background 0.15s ease; }
 .hud-restart-btn:hover { background: rgba(14, 116, 144, 0.55); color: #fff; transform: scale(1.05); }
 .hud-restart-btn:active { transform: scale(0.95); }
+
+#result-screen { padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
+#result-bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+#result-screen .panel-shell { position: relative; z-index: 2; background: rgba(11, 17, 32, 0.56); backdrop-filter: blur(5px); border: 2px solid rgba(250, 204, 21, 0.65); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72); padding: clamp(10px, 2vw, 18px); }
+#award-taunt-box { display: none !important; }
+#result-screen .result-banner-msg { margin-bottom: 8px; padding: 7px 10px; font-size: 13px; }
+#result-screen .reward-box { margin-bottom: 8px; padding: 8px 10px; gap: 9px; }
+#result-screen .rw-chest { font-size: 32px; }
+#result-screen .score-card { padding: 10px 12px; margin-bottom: 8px; background: rgba(15, 23, 42, 0.72); }
+#result-screen .score-card-top { margin-bottom: 8px; }
+#result-screen .score-metrics-grid { gap: 6px; margin-bottom: 8px; }
+#result-screen .metric-cell { padding: 6px 4px; }
+#result-screen .global-percentile-box { padding: 8px 10px; }
+#result-screen .gp-curve { height: 26px; margin-bottom: 5px; }
+#result-screen .coins-earned-strip { margin-bottom: 7px; font-size: 12px; }
+#result-screen .share-actions-stack { gap: 6px; margin-bottom: 8px; }
+#result-screen .btn-double-coins { padding: 9px 14px; font-size: 13.5px; }
+#result-screen .btn-challenge-share { padding: 9px 14px; font-size: 13px; }
+#result-screen .result-detail-toggles { margin-bottom: 8px; gap: 6px; }
+#result-screen .start-actions { gap: 7px; }
+#result-screen .start-actions .btn-primary, #result-screen .start-actions .btn-secondary { padding: 10px 16px; font-size: 13.5px; }
+#result-screen .coins-earned-strip { display: none; }
+@media (max-width: 780px) {
+  #result-screen .score-metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 6px; }
+  #result-screen .metric-cell { padding: 5px 2px; }
+  #result-screen .metric-label { font-size: 8.5px; }
+  #result-screen .metric-value { font-size: 13px; }
+  #result-screen .score-card-rank { font-size: 20px; }
+  #result-screen .gp-curve { height: 22px; }
+  #result-screen .global-percentile-text { font-size: 12.5px; }
+}
 </style>
 </head>
 <body>
@@ -605,6 +636,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
 
     <!-- RESULT SCREEN + EXAGGERATED AWARD + BLACK-GOLD TAUNT POSTER -->
     <section id="result-screen" class="screen-overlay" aria-label="Race Results" style="z-index: 50;">
+      <canvas id="result-bg-canvas" width="720" height="1280" aria-hidden="true"></canvas>
       <div class="panel-shell" style="max-width: 650px;">
         <div id="res-banner-msg" class="result-banner-msg cleared">STAGE CLEAR! 🏆 NEXT STAGE UNLOCKED</div>
 
@@ -1353,6 +1385,12 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           masterGain = audioCtx.createGain();
           masterGain.gain.value = isMuted() ? 0 : 0.9;
           masterGain.connect(audioCtx.destination);
+          audioCtx.onstatechange = () => {
+            if (audioCtx && audioCtx.state === 'running') {
+              iosUnlocked = true;
+              if (bgmActive && !bgmPaused) bgmNextTime = audioCtx.currentTime + 0.02;
+            }
+          };
         }
         return audioCtx;
       }
@@ -1363,7 +1401,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
         if (c.state === 'suspended' || c.state === 'interrupted') {
           try { c.resume(); } catch (e) {}
         }
-        if (!iosUnlocked) {
+        if (!iosUnlocked || c.state !== 'running') {
           try {
             const frameCount = Math.max(1, Math.floor(c.sampleRate * 0.01));
             const buffer = c.createBuffer(1, frameCount, c.sampleRate);
@@ -1377,7 +1415,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
             g.connect(c.destination);
             src.start(0);
             src.stop(c.currentTime + 0.012);
-            iosUnlocked = true;
+            if (c.state === 'running') iosUnlocked = true;
           } catch (e) {}
         }
         return c;
@@ -1492,8 +1530,181 @@ textarea, input { -webkit-user-select: text; user-select: text; }
         engineGain.gain.setTargetAtTime(vol, now, 0.08);
       }
 
+
+      // =====================================================================
+      // 10-STAGE + ENDLESS ADAPTIVE PROCEDURAL RACING BGM ENGINE
+      // Progresses from cheerful 114 BPM (Stage 1) -> intense 168 BPM (Stage 10)
+      // =====================================================================
+      const STAGE_BGM = {
+        1:  { bpm: 114, bassWave: 'triangle', leadWave: 'triangle', bassVol: 0.085, leadVol: 0.055, hats: 0, kick: 1, snare: 0,
+              bass: [130.81, 0, 130.81, 164.81, 196.00, 0, 164.81, 0, 146.83, 0, 146.83, 174.61, 196.00, 0, 174.61, 0],
+              lead: [523.25, 0, 659.25, 0, 783.99, 659.25, 587.33, 0, 523.25, 0, 587.33, 659.25, 783.99, 0, 880.00, 0] },
+        2:  { bpm: 120, bassWave: 'triangle', leadWave: 'sine', bassVol: 0.09, leadVol: 0.06, hats: 1, kick: 1, snare: 0,
+              bass: [174.61, 0, 174.61, 0, 196.00, 0, 174.61, 0, 146.83, 0, 146.83, 174.61, 196.00, 0, 220.00, 0],
+              lead: [698.46, 0, 880.00, 783.99, 698.46, 0, 587.33, 659.25, 698.46, 0, 880.00, 0, 1046.50, 880.00, 783.99, 0] },
+        3:  { bpm: 126, bassWave: 'sawtooth', leadWave: 'square', bassVol: 0.065, leadVol: 0.042, hats: 1, kick: 1, snare: 1,
+              bass: [146.83, 146.83, 0, 146.83, 174.61, 0, 196.00, 0, 146.83, 146.83, 0, 164.81, 196.00, 174.61, 164.81, 0],
+              lead: [587.33, 0, 698.46, 783.99, 880.00, 0, 783.99, 698.46, 587.33, 0, 659.25, 698.46, 880.00, 0, 1046.50, 0] },
+        4:  { bpm: 132, bassWave: 'sawtooth', leadWave: 'triangle', bassVol: 0.07, leadVol: 0.06, hats: 2, kick: 1, snare: 1,
+              bass: [164.81, 0, 164.81, 174.61, 164.81, 0, 207.65, 174.61, 164.81, 0, 164.81, 220.00, 196.00, 174.61, 164.81, 0],
+              lead: [659.25, 698.46, 830.61, 0, 880.00, 830.61, 698.46, 659.25, 659.25, 830.61, 880.00, 987.77, 880.00, 830.61, 698.46, 0] },
+        5:  { bpm: 138, bassWave: 'sawtooth', leadWave: 'square', bassVol: 0.075, leadVol: 0.048, hats: 2, kick: 2, snare: 1,
+              bass: [110.00, 220.00, 110.00, 220.00, 130.81, 261.63, 130.81, 261.63, 146.83, 293.66, 146.83, 293.66, 164.81, 329.63, 146.83, 220.00],
+              lead: [440.00, 523.25, 659.25, 880.00, 783.99, 659.25, 523.25, 659.25, 587.33, 698.46, 880.00, 1046.50, 987.77, 880.00, 783.99, 659.25] },
+        6:  { bpm: 143, bassWave: 'sawtooth', leadWave: 'sawtooth', bassVol: 0.075, leadVol: 0.048, hats: 2, kick: 2, snare: 1,
+              bass: [130.81, 261.63, 130.81, 261.63, 155.56, 311.13, 155.56, 311.13, 174.61, 349.23, 174.61, 349.23, 196.00, 392.00, 155.56, 261.63],
+              lead: [523.25, 622.25, 783.99, 1046.50, 932.33, 783.99, 622.25, 783.99, 698.46, 830.61, 1046.50, 1174.66, 1046.50, 932.33, 783.99, 622.25] },
+        7:  { bpm: 148, bassWave: 'square', leadWave: 'sawtooth', bassVol: 0.068, leadVol: 0.05, hats: 2, kick: 2, snare: 2,
+              bass: [92.50, 185.00, 92.50, 185.00, 110.00, 220.00, 123.47, 246.94, 92.50, 185.00, 138.59, 277.18, 123.47, 246.94, 110.00, 185.00],
+              lead: [739.99, 880.00, 1108.73, 739.99, 880.00, 987.77, 1108.73, 1318.51, 1108.73, 987.77, 880.00, 739.99, 987.77, 1108.73, 1318.51, 1479.98] },
+        8:  { bpm: 154, bassWave: 'sawtooth', leadWave: 'square', bassVol: 0.082, leadVol: 0.052, hats: 2, kick: 2, snare: 2,
+              bass: [82.41, 82.41, 164.81, 82.41, 87.31, 87.31, 174.61, 87.31, 98.00, 98.00, 196.00, 98.00, 110.00, 98.00, 87.31, 82.41],
+              lead: [659.25, 698.46, 880.00, 987.77, 1046.50, 987.77, 880.00, 698.46, 659.25, 880.00, 987.77, 1174.66, 1318.51, 1174.66, 1046.50, 987.77] },
+        9:  { bpm: 160, bassWave: 'sawtooth', leadWave: 'sawtooth', bassVol: 0.082, leadVol: 0.054, hats: 2, kick: 2, snare: 2,
+              bass: [98.00, 196.00, 98.00, 196.00, 116.54, 233.08, 116.54, 233.08, 130.81, 261.63, 130.81, 261.63, 146.83, 293.66, 174.61, 196.00],
+              lead: [783.99, 932.33, 1174.66, 1567.98, 1396.91, 1174.66, 932.33, 1174.66, 1046.50, 1174.66, 1396.91, 1567.98, 1760.00, 1567.98, 1396.91, 1174.66] },
+        10: { bpm: 168, bassWave: 'sawtooth', leadWave: 'sawtooth', bassVol: 0.088, leadVol: 0.058, hats: 2, kick: 2, snare: 2,
+              bass: [130.81, 261.63, 130.81, 261.63, 155.56, 311.13, 174.61, 349.23, 196.00, 392.00, 196.00, 392.00, 233.08, 261.63, 196.00, 155.56],
+              lead: [1046.50, 1244.51, 1567.98, 2093.00, 1864.66, 1567.98, 1396.91, 1567.98, 1244.51, 1396.91, 1567.98, 1864.66, 2093.00, 1864.66, 1567.98, 1396.91] }
+      };
+
+      let bgmGain = null;
+      let bgmTimer = null;
+      let bgmActive = false;
+      let bgmPaused = false;
+      let bgmStageId = 1;
+      let bgmMode = 'stage';
+      let bgmBpmBoost = 0;
+      let bgmStep = 0;
+      let bgmNextTime = 0;
+
+      function ensureBgmGain(c) {
+        if (!bgmGain && c) {
+          bgmGain = c.createGain();
+          bgmGain.gain.value = 0.85;
+          bgmGain.connect(masterGain || c.destination);
+        }
+        return bgmGain;
+      }
+
+      function scheduleBgmNote(c, freq, when, dur, wave, vol, lpFreq) {
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, when);
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.linearRampToValueAtTime(vol, when + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+        if (lpFreq) {
+          const f = c.createBiquadFilter();
+          f.type = 'lowpass';
+          f.frequency.setValueAtTime(lpFreq, when);
+          osc.connect(f); f.connect(g);
+        } else {
+          osc.connect(g);
+        }
+        g.connect(ensureBgmGain(c) || c.destination);
+        osc.start(when);
+        osc.stop(when + dur + 0.02);
+      }
+
+      function scheduleBgmKick(c, when, punch) {
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(punch ? 148 : 118, when);
+        osc.frequency.exponentialRampToValueAtTime(38, when + 0.09);
+        g.gain.setValueAtTime(punch ? 0.22 : 0.14, when);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + 0.11);
+        osc.connect(g);
+        g.connect(ensureBgmGain(c) || c.destination);
+        osc.start(when);
+        osc.stop(when + 0.12);
+      }
+
+      function scheduleBgmNoise(c, when, dur, filterFreq, vol, type) {
+        const len = Math.max(1, Math.floor(c.sampleRate * dur));
+        const buf = c.createBuffer(1, len, c.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        const f = c.createBiquadFilter();
+        f.type = type;
+        f.frequency.setValueAtTime(filterFreq, when);
+        const g = c.createGain();
+        g.gain.setValueAtTime(vol, when);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+        src.connect(f); f.connect(g);
+        g.connect(ensureBgmGain(c) || c.destination);
+        src.start(when);
+        src.stop(when + dur + 0.01);
+      }
+
+      function tickBgmScheduler() {
+        if (!bgmActive || bgmPaused || isMuted() || !audioCtx || audioCtx.state !== 'running') return;
+        const pat = STAGE_BGM[bgmStageId] || STAGE_BGM[5];
+        const bpm = Math.min(176, pat.bpm + bgmBpmBoost);
+        const stepDur = 60 / bpm / 4; // 16th note
+        const lookahead = audioCtx.currentTime + 0.09;
+        if (bgmNextTime < audioCtx.currentTime + 0.005) bgmNextTime = audioCtx.currentTime + 0.01;
+        while (bgmNextTime < lookahead) {
+          const i = bgmStep % 16;
+          const bFreq = pat.bass[i];
+          const lFreq = pat.lead[i];
+          if (bFreq > 0) scheduleBgmNote(audioCtx, bFreq, bgmNextTime, stepDur * 0.85, pat.bassWave, pat.bassVol, 680 + bgmStageId * 65);
+          if (lFreq > 0) scheduleBgmNote(audioCtx, lFreq, bgmNextTime, stepDur * 0.78, pat.leadWave, pat.leadVol, 2800 + bgmStageId * 180);
+          if (pat.kick && (i % 4 === 0 || (pat.kick === 2 && (i === 10 || i === 14)))) {
+            scheduleBgmKick(audioCtx, bgmNextTime, pat.kick === 2);
+          }
+          if (pat.snare && (i === 4 || i === 12 || (pat.snare === 2 && i === 15))) {
+            scheduleBgmNoise(audioCtx, bgmNextTime, 0.075, 1900, 0.06, 'bandpass');
+          }
+          if (pat.hats === 2 || (pat.hats === 1 && i % 2 === 1)) {
+            scheduleBgmNoise(audioCtx, bgmNextTime, 0.025, 6500, i % 2 === 1 ? 0.032 : 0.016, 'highpass');
+          }
+          bgmNextTime += stepDur;
+          bgmStep++;
+        }
+      }
+
+      function startBgm(stageId = 1, mode = 'stage') {
+        stopBgm();
+        const c = unlock();
+        bgmStageId = mode === 'endless' ? 6 : Math.max(1, Math.min(10, Number(stageId) || 1));
+        bgmMode = mode;
+        bgmBpmBoost = 0;
+        bgmStep = 0;
+        bgmPaused = false;
+        bgmActive = true;
+        if (c) {
+          ensureBgmGain(c);
+          bgmNextTime = c.currentTime + 0.02;
+        }
+        bgmTimer = setInterval(tickBgmScheduler, 28);
+      }
+
+      function stopBgm() {
+        bgmActive = false;
+        bgmPaused = false;
+        if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      }
+
+      function setBgmPaused(paused) {
+        bgmPaused = !!paused;
+        if (!bgmPaused && audioCtx) bgmNextTime = audioCtx.currentTime + 0.02;
+      }
+
+      function setBgmIntensity(boostBpm) {
+        bgmBpmBoost = Math.max(0, Math.min(28, Number(boostBpm) || 0));
+      }
+
       return {
         unlock,
+        startBgm,
+        stopBgm,
+        setBgmPaused,
+        setBgmIntensity,
         toggleMute,
         setPlatformMute,
         setAdMute,
@@ -2579,7 +2790,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       xpFill: byId('driver-xp-fill'), dailyCard: byId('daily-card'), endlessCard: byId('endless-card'), careerBtn: byId('career-btn'),
       rewardBox: byId('reward-box'), careerModal: byId('career-modal'), careerClose: byId('career-close-btn'),
       careerTitle: byId('career-title'), tabCareer: byId('tab-career'), tabTrophy: byId('tab-trophy'), careerBody: byId('career-body'),
-      toastStack: byId('toast-stack'), burstLayer: byId('burst-layer'), pauseBtn: byId('hud-pause-btn'), pauseModal: byId('pause-modal'), pauseTitle: byId('pause-title'), pauseDesc: byId('pause-desc'), pauseResume: byId('pause-resume-btn'), pauseMenu: byId('pause-menu-btn'), doubleCoinsBtn: byId('double-coins-btn'), modalCarGrid: byId('modal-car-grid'), modalCarTitle: byId('modal-car-title'), hudRestartBtn: byId('hud-restart-btn'), pauseRestartBtn: byId('pause-restart-btn'), gpTier: byId('res-gp-tier'), gpCurve: byId('res-gp-curve'), gpYou: byId('res-gp-you'), gpRank: byId('res-gp-rank'), gpBadges: byId('res-gp-badges')
+      toastStack: byId('toast-stack'), burstLayer: byId('burst-layer'), pauseBtn: byId('hud-pause-btn'), pauseModal: byId('pause-modal'), pauseTitle: byId('pause-title'), pauseDesc: byId('pause-desc'), pauseResume: byId('pause-resume-btn'), pauseMenu: byId('pause-menu-btn'), doubleCoinsBtn: byId('double-coins-btn'), resultBgCanvas: byId('result-bg-canvas'), modalCarGrid: byId('modal-car-grid'), modalCarTitle: byId('modal-car-title'), hudRestartBtn: byId('hud-restart-btn'), pauseRestartBtn: byId('pause-restart-btn'), gpTier: byId('res-gp-tier'), gpCurve: byId('res-gp-curve'), gpYou: byId('res-gp-you'), gpRank: byId('res-gp-rank'), gpBadges: byId('res-gp-badges')
     };
 
     function esc(str) {
@@ -3696,6 +3907,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
     function startRace(stageId = selectedStageId, mode = 'stage') {
       SoundFX.unlock();
       SoundFX.click();
+      SoundFX.stopBgm();
       SoundFX.startEngine();
       stopCelebration();
       PlatformSDK.onGameStart();
@@ -4005,6 +4217,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           gameState = 'racing';
           showCountdownText('GO!', '#facc15');
           SoundFX.countdown(true);
+          SoundFX.startBgm(currentStage.id, gameMode);
           player.speedKmh = 96;
           aiCars.forEach((ai) => {
             const launch = currentStage.startSprint ? randRange(125, 152) : randRange(76, 94);
@@ -4028,6 +4241,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           while (raceElapsedSec >= ghostNext) { ghostRec.push(Math.round(player.distM)); ghostNext += 0.5; }
         }
         if (gameMode === 'endless') {
+          SoundFX.setBgmIntensity(Math.floor(player.distM / 450) * 3);
           endlessTimeLeft -= dt;
           if (endlessTimeLeft <= 0) {
             endlessTimeLeft = 0;
@@ -4185,6 +4399,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       gameState = 'finished';
       setButtonsEnabled(false);
       ui.hazardAlert.classList.remove('visible');
+      SoundFX.stopBgm();
       SoundFX.updateEngine(0, false);
 
       ui.toggleStandingsBtn.style.display = '';
@@ -4310,10 +4525,12 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       ui.standingsWrap.classList.remove('visible');
       ui.toggleStandingsBtn.classList.remove('active');
       ui.toggleStandingsBtn.textContent = t('fullStandings');
+      if (ui2.resultBgCanvas) {
+        const bgCtx = ui2.resultBgCanvas.getContext('2d');
+        drawPosterStageBackground(bgCtx, currentStage.id);
+      }
+      ui.awardTauntBox.classList.remove('visible');
       if (showVictoryCelebration) {
-        ui.awardTauntBox.classList.add('visible');
-        ui.awardTitleText.textContent = award.title;
-        ui.awardQuoteText.textContent = award.quote;
         lastPosterDataUrl = generateTauntPoster({
           playerName,
           stageId: currentStage.id,
@@ -4329,10 +4546,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           prStr
         });
         ui.posterImg.src = lastPosterDataUrl;
-        ui.posterWrap.classList.add('visible');
         ui.togglePosterBtn.style.display = 'inline-block';
-        ui.togglePosterBtn.classList.add('active');
-        ui.togglePosterBtn.textContent = t('hidePoster');
+        ui.togglePosterBtn.textContent = t('viewPoster');
         ui.savePosterBtn.style.display = 'block';
         startCelebration();
       } else {
@@ -4445,6 +4660,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       gameState = 'finished';
       setButtonsEnabled(false);
       ui.hazardAlert.classList.remove('visible');
+      SoundFX.stopBgm();
       SoundFX.updateEngine(0, false);
 
       const playerName = getPlayerName();
@@ -4478,6 +4694,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       PlatformSDK.onGameOver(dist, 1);
       if (newBest || dist >= 1500) PlatformSDK.onHappyTime();
 
+      if (ui2.resultBgCanvas) drawPosterStageBackground(ui2.resultBgCanvas.getContext('2d'), 5);
       ui.resBannerMsg.className = 'result-banner-msg ' + (newBest ? 'champion' : 'cleared');
       ui.resBannerMsg.textContent = t('endlessEnd', dist, newBest);
       ui.awardTauntBox.classList.remove('visible');
@@ -5275,16 +5492,19 @@ textarea, input { -webkit-user-select: text; user-select: text; }
     function openPauseModal() {
       if (gameState !== 'racing' && gameState !== 'countdown') return;
       gamePaused = true;
+      SoundFX.setBgmPaused(true);
       SoundFX.updateEngine(0, false);
       ui2.pauseModal.classList.add('active');
     }
     function resumeFromPause() {
       gamePaused = false;
+      SoundFX.setBgmPaused(false);
       ui2.pauseModal.classList.remove('active');
     }
     function exitRaceToMenu() {
       gamePaused = false;
       ui2.pauseModal.classList.remove('active');
+      SoundFX.stopBgm();
       SoundFX.updateEngine(0, false);
       PlatformSDK.onGameplayStop();
       stopCelebration();
@@ -5316,6 +5536,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           progress.coins += lastRaceCoinsEarned;
           saveProgress();
           ui.resCoinsEarned.textContent = t('coinsEarned', lastRaceCoinsEarned * 2, progress.coins.toLocaleString());
+          const coinChip = ui2.rewardBox.querySelector('.rw-chip.coin');
+          if (coinChip) coinChip.textContent = `+${(lastRaceCoinsEarned * 2).toLocaleString()} 🪙`;
           ui2.doubleCoinsBtn.disabled = true;
           ui2.doubleCoinsBtn.textContent = t('doubleCoinsClaimed');
           SoundFX.unlockSound();
@@ -5333,7 +5555,22 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       }
     });
     window.addEventListener('pagehide', saveProgress);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        saveProgress();
+        SoundFX.setBgmPaused(true);
+        if (audioCtx && audioCtx.state === 'running') {
+          try { audioCtx.suspend(); } catch (e) {}
+        }
+      } else {
+        if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+          try { audioCtx.resume(); } catch (e) {}
+        }
+        if (typeof gamePaused !== 'undefined' && !gamePaused) {
+          SoundFX.setBgmPaused(false);
+        }
+      }
+    });
 
     let lastTs = performance.now();
     function gameLoop(now) {
