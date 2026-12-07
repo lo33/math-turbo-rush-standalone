@@ -1,0 +1,21 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Dependencies & Build
+node_modules/
+dist/
+.cache/
+
+# Environment / Home directory artifacts
+.android/
+.gradle/
+.gemini/
+.local/
+.bash_logout
+.bashrc
+.profile
+upload/
