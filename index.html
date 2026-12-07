@@ -811,9 +811,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           if (window.CrazyGames && window.CrazyGames.SDK && typeof window.CrazyGames.SDK.init === 'function') {
             await window.CrazyGames.SDK.init();
             const env = window.CrazyGames.SDK.environment;
-            const ref = (() => { try { return (document.referrer || '') + ' ' + Array.from(window.location.ancestorOrigins || []).join(' '); } catch (e) { return ''; } })();
-            const inCgFrame = /crazygames\.(com|dev)/i.test(ref);
-            this.cgReady = env === 'crazygames' || (env === 'local' && inCgFrame);
+            const inIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+            this.cgReady = env === 'crazygames' || (env === 'local' && inIframe);
             if (this.cgReady) {
               this.syncAudioSettings();
               if (typeof window.CrazyGames.SDK.game?.addSettingsChangeListener === 'function') {
@@ -889,7 +888,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
         };
         guardTimer = setTimeout(() => {
           if (!started) finish(false);
-        }, 2500);
+        }, adType === 'midgame' ? 800 : 2000);
         try {
           SoundFX.setAdMute(true);
           adApi.requestAd(adType, {
