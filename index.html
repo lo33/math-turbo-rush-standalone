@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="description" content="Math Turbo Rush — 10-Stage Championship arcade arithmetic racing game. Finish 1st to unlock each stage, upgrade your car, trigger EMP & Nitro power-ups, and become Grand Champion." />
   <title>Math Turbo Rush — 10-Stage Championship</title>
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
   <style>
 :root { --bg-deep: #0b1120; --bg-panel: rgba(15, 23, 42, 0.92); --bg-card: rgba(30, 41, 59, 0.94); --border-subtle: rgba(148, 163, 184, 0.25); --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #38bdf8; --accent-gold: #facc15; --accent-orange: #f97316; --accent-green: #22c55e; --accent-red: #ef4444; --accent-nitro: #d946ef; --font-display: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
@@ -392,6 +393,15 @@ textarea, input { -webkit-user-select: text; user-select: text; }
 .driver-pill { min-width: 0; font-size: 12px; }
 .rw-chest { font-size: 34px; }
 }
+
+.hud-pause-btn { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-subtle); color: #f8fafc; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800; cursor: pointer; pointer-events: auto; transition: transform 0.1s ease, background 0.15s ease; }
+.hud-pause-btn:hover { background: rgba(51, 65, 85, 0.95); transform: scale(1.05); }
+.hud-pause-btn:active { transform: scale(0.95); }
+.btn-double-coins { width: 100%; border: 2px solid rgba(250, 204, 21, 0.75); border-radius: 14px; padding: 11px 16px; font-size: 14px; font-weight: 900; letter-spacing: 0.03em; color: #ffffff; background: linear-gradient(135deg, #f59e0b 0%, #d946ef 100%); box-shadow: 0 4px 18px rgba(217, 70, 239, 0.35); cursor: pointer; transition: transform 0.12s ease, filter 0.15s ease; }
+.btn-double-coins:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-double-coins:active:not(:disabled) { transform: translateY(1px); }
+.btn-double-coins:disabled { opacity: 0.7; cursor: default; background: rgba(34, 197, 94, 0.25); border-color: rgba(74, 222, 128, 0.65); color: #86efac; box-shadow: none; }
+.btn-double-coins.hidden { display: none; }
 </style>
 </head>
 <body>
@@ -434,6 +444,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
             <span class="speed-val" id="hud-speed">SPEED: 0 KM/H</span>
           </div>
           <div class="hud-pill combo-pill" id="hud-combo">🔥 3x COMBO</div>
+          <button id="hud-pause-btn" class="hud-pause-btn" type="button" title="Pause">⏸</button>
         </div>
 
         <div class="powerup-row">
@@ -614,6 +625,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
         <div class="coins-earned-strip" id="res-coins-earned">+180 COINS EARNED 🪙</div>
 
         <div class="share-actions-stack">
+          <button id="double-coins-btn" class="btn-double-coins hidden" type="button">🎬 WATCH AD FOR 2X COINS</button>
           <button id="share-score-btn" class="btn-challenge-share" type="button">📋 COPY SCORE TEXT</button>
         </div>
 
@@ -687,6 +699,19 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       </div>
     </div>
 
+    <!-- PAUSE MODAL -->
+    <div id="pause-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="name-box" style="max-width:340px;">
+        <div class="name-badge-icon">⏸️</div>
+        <div class="name-title" id="pause-title">PAUSED</div>
+        <p class="name-desc" id="pause-desc">Take a breather! Ready to hit the gas?</p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+          <button id="pause-resume-btn" class="btn-primary" type="button" style="width:100%;">▶ RESUME RACE</button>
+          <button id="pause-menu-btn" class="btn-secondary" type="button" style="width:100%;">🏠 MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast-stack" aria-live="polite"></div>
     <div id="burst-layer" aria-hidden="true"></div>
   </div>
@@ -696,17 +721,116 @@ textarea, input { -webkit-user-select: text; user-select: text; }
     'use strict';
 
     /* =========================================================================
-     * 0. PLATFORM SDK HOOKS (Ready for CrazyGames / Poki / GameDistribution)
+     * 0. PLATFORM SDK HOOKS (CrazyGames HTML5 SDK v3 + Offline Fallback)
      * ========================================================================= */
     const PlatformSDK = {
+      cgReady: false,
+      gameplayActive: false,
+      adInProgress: false,
+
+      async init() {
+        try {
+          if (window.CrazyGames && window.CrazyGames.SDK && typeof window.CrazyGames.SDK.init === 'function') {
+            await window.CrazyGames.SDK.init();
+            this.cgReady = true;
+            this.syncAudioSettings();
+            if (typeof window.CrazyGames.SDK.game?.addSettingsChangeListener === 'function') {
+              window.CrazyGames.SDK.game.addSettingsChangeListener((settings) => {
+                if (settings && typeof settings.muteAudio === 'boolean') {
+                  if (typeof SoundFX !== 'undefined' && SoundFX.setPlatformMute) {
+                    SoundFX.setPlatformMute(settings.muteAudio);
+                  }
+                  if (typeof syncMuteButtonUI === 'function') syncMuteButtonUI();
+                }
+              });
+            }
+          }
+        } catch (e) {
+          this.cgReady = false;
+        }
+      },
+
+      syncAudioSettings() {
+        try {
+          const muteAudio = window.CrazyGames?.SDK?.game?.settings?.muteAudio;
+          if (typeof muteAudio === 'boolean') {
+            if (typeof SoundFX !== 'undefined' && SoundFX.setPlatformMute) {
+              SoundFX.setPlatformMute(muteAudio);
+            }
+            if (typeof syncMuteButtonUI === 'function') syncMuteButtonUI();
+          }
+        } catch (e) {}
+      },
+
       onGameStart() {
-        console.log('[PlatformSDK] onGameStart()');
+        if (this.gameplayActive) return;
+        this.gameplayActive = true;
+        try {
+          window.CrazyGames?.SDK?.game?.gameplayStart();
+        } catch (e) {}
       },
+
+      onGameplayStop() {
+        if (!this.gameplayActive) return;
+        this.gameplayActive = false;
+        try {
+          window.CrazyGames?.SDK?.game?.gameplayStop();
+        } catch (e) {}
+      },
+
       onGameOver(score, rank) {
-        console.log(`[PlatformSDK] onGameOver(score=${score}, rank=${rank})`);
+        this.onGameplayStop();
       },
+
+      onHappyTime() {
+        try {
+          window.CrazyGames?.SDK?.game?.happytime();
+        } catch (e) {}
+      },
+
+      _runCrazyAd(adType, callback) {
+        const adApi = window.CrazyGames?.SDK?.ad;
+        if (!adApi || typeof adApi.requestAd !== 'function') return false;
+        if (this.adInProgress) return true;
+        this.adInProgress = true;
+        let finished = false;
+        const finish = (ok) => {
+          if (finished) return;
+          finished = true;
+          this.adInProgress = false;
+          try { SoundFX.setAdMute(false); } catch (e) {}
+          if (typeof callback === 'function') callback(ok);
+        };
+        try {
+          SoundFX.setAdMute(true);
+          adApi.requestAd(adType, {
+            adStarted: () => {
+              try { SoundFX.setAdMute(true); } catch (e) {}
+            },
+            adFinished: () => finish(true),
+            adError: () => finish(false)
+          });
+          return true;
+        } catch (e) {
+          finish(false);
+          return true;
+        }
+      },
+
+      requestMidgameAd(callback) {
+        const handled = this._runCrazyAd('midgame', () => {
+          if (typeof callback === 'function') callback();
+        });
+        if (!handled && typeof callback === 'function') callback();
+      },
+
       onWatchRewardAd(callback) {
-        console.log('[PlatformSDK] onWatchRewardAd() triggered');
+        const handled = this._runCrazyAd('rewarded', (ok) => {
+          if (typeof callback === 'function') callback(ok);
+        });
+        if (handled) return;
+
+        // Non-CrazyGames fallback (local / itch.io preview)
         const modal = document.getElementById('ad-modal');
         const bar = document.getElementById('ad-progress-fill');
         modal.classList.add('active');
@@ -1020,7 +1144,10 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       rewardChest: '🎁 REWARD CHEST',
       rwStreak: (n, m) => `🔥 Win Streak ${n} · ×${m}`,
       rwDaily: '📅 Daily 2×', rwPb: '👻 NEW PB!', rwLevelUp: (lv) => `⬆ Level ${lv}!`,
-      ghostTitle: 'PB GHOST', ghostHint: (s) => `Beat your personal best ${s}s!`
+      ghostTitle: 'PB GHOST', ghostHint: (s) => `Beat your personal best ${s}s!`,
+      pauseTitle: 'PAUSED', pauseDesc: 'Take a breather! Ready to hit the gas?',
+      pauseResume: '▶ RESUME RACE', pauseMenu: '🏠 MAIN MENU',
+      doubleCoinsBtn: '🎬 WATCH AD FOR 2X COINS', doubleCoinsClaimed: '✅ 2X COINS CLAIMED!'
     });
     Object.assign(I18N.zh, {
       driverLabel: (n, lv) => `👤 ${n} [Lv.${lv}] ｜ 切換 / 新建車手 ▾`,
@@ -1080,7 +1207,10 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       rewardChest: '🎁 破關獎品寶箱',
       rwStreak: (n, m) => `🔥 連勝 ${n} · ×${m}`,
       rwDaily: '📅 每日 2 倍', rwPb: '👻 新個人最佳！', rwLevelUp: (lv) => `⬆ 升到 Lv.${lv}！`,
-      ghostTitle: 'PB 幽靈車', ghostHint: (s) => `挑戰你的個人最佳 ${s} 秒！`
+      ghostTitle: 'PB 幽靈車', ghostHint: (s) => `挑戰你的個人最佳 ${s} 秒！`,
+      pauseTitle: '比賽暫停', pauseDesc: '休息一下，準備好再全速衝刺！',
+      pauseResume: '▶ 繼續比賽', pauseMenu: '🏠 返回主選單',
+      doubleCoinsBtn: '🎬 看廣告雙倍金幣（2X COINS）', doubleCoinsClaimed: '✅ 已領取雙倍金幣！'
     });
     const I18N_DICT = I18N;
 
@@ -1118,11 +1248,27 @@ textarea, input { -webkit-user-select: text; user-select: text; }
     let audioCtx = null;
 
     const SoundFX = (() => {
-      let muted = false;
+      let userMuted = false;
+      let platformMuted = false;
+      let adMuted = false;
       let iosUnlocked = false;
       let masterGain = null;
       let engineOsc = null;
       let engineGain = null;
+
+      function isMuted() {
+        return userMuted || platformMuted || adMuted;
+      }
+
+      function applyGain() {
+        const m = isMuted();
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(m ? 0 : 0.9, audioCtx.currentTime, 0.02);
+        }
+        if (m && engineGain && audioCtx) {
+          engineGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.03);
+        }
+      }
 
       function getContext() {
         if (!audioCtx) {
@@ -1130,7 +1276,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           if (!AudioCtx) return null;
           audioCtx = new AudioCtx();
           masterGain = audioCtx.createGain();
-          masterGain.gain.value = muted ? 0 : 0.9;
+          masterGain.gain.value = isMuted() ? 0 : 0.9;
           masterGain.connect(audioCtx.destination);
         }
         return audioCtx;
@@ -1163,23 +1309,32 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       }
 
       function withRunningCtx(fn) {
-        if (muted) return;
+        if (isMuted()) return;
         const c = unlock();
         if (!c) return;
         if (c.state === 'suspended' || c.state === 'interrupted') {
-          c.resume().then(() => { if (!muted) fn(c); }).catch(() => {});
+          c.resume().then(() => { if (!isMuted()) fn(c); }).catch(() => {});
         } else {
           fn(c);
         }
       }
 
       function toggleMute() {
-        const c = unlock();
-        muted = !muted;
-        if (masterGain && c) masterGain.gain.setTargetAtTime(muted ? 0 : 0.9, c.currentTime, 0.02);
-        if (muted && engineGain && c) engineGain.gain.setTargetAtTime(0, c.currentTime, 0.03);
-        if (!muted) testBeep();
-        return muted;
+        unlock();
+        userMuted = !userMuted;
+        applyGain();
+        if (!isMuted()) testBeep();
+        return isMuted();
+      }
+
+      function setPlatformMute(flag) {
+        platformMuted = !!flag;
+        applyGain();
+      }
+
+      function setAdMute(flag) {
+        adMuted = !!flag;
+        applyGain();
       }
 
       function playTone(freq, duration, type = 'sine', volume = 0.22, delay = 0, slideTo = null) {
@@ -1252,7 +1407,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       function updateEngine(speedKmh, active) {
         if (!audioCtx || !engineOsc || !engineGain) return;
         const now = audioCtx.currentTime;
-        if (muted || !active || audioCtx.state !== 'running') {
+        if (isMuted() || !active || audioCtx.state !== 'running') {
           engineGain.gain.setTargetAtTime(0.0001, now, 0.08);
           return;
         }
@@ -1265,6 +1420,9 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       return {
         unlock,
         toggleMute,
+        setPlatformMute,
+        setAdMute,
+        isMuted,
         testBeep,
         startEngine,
         updateEngine,
@@ -2302,7 +2460,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       xpFill: byId('driver-xp-fill'), dailyCard: byId('daily-card'), endlessCard: byId('endless-card'), careerBtn: byId('career-btn'),
       rewardBox: byId('reward-box'), careerModal: byId('career-modal'), careerClose: byId('career-close-btn'),
       careerTitle: byId('career-title'), tabCareer: byId('tab-career'), tabTrophy: byId('tab-trophy'), careerBody: byId('career-body'),
-      toastStack: byId('toast-stack'), burstLayer: byId('burst-layer')
+      toastStack: byId('toast-stack'), burstLayer: byId('burst-layer'), pauseBtn: byId('hud-pause-btn'), pauseModal: byId('pause-modal'), pauseTitle: byId('pause-title'), pauseDesc: byId('pause-desc'), pauseResume: byId('pause-resume-btn'), pauseMenu: byId('pause-menu-btn'), doubleCoinsBtn: byId('double-coins-btn')
     };
 
     function esc(str) {
@@ -2359,6 +2517,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           progress.achievements[a.id] = Date.now();
           changed = true;
           showToast(a.icon, t('achUnlocked'), t('ach_' + a.id), silent);
+          if (!silent) PlatformSDK.onHappyTime();
         }
       });
       PRIZE_RULES.forEach((r) => {
@@ -2435,6 +2594,15 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       renderModeCards();
       if (ui.nameModal.classList.contains('active')) renderProfileChips();
       if (ui2.careerModal.classList.contains('active')) renderCareer();
+      ui2.pauseTitle.textContent = t('pauseTitle');
+      ui2.pauseDesc.textContent = t('pauseDesc');
+      ui2.pauseResume.textContent = t('pauseResume');
+      ui2.pauseMenu.textContent = t('pauseMenu');
+      if (ui2.doubleCoinsBtn && !ui2.doubleCoinsBtn.disabled) {
+        ui2.doubleCoinsBtn.textContent = t('doubleCoinsBtn');
+      } else if (ui2.doubleCoinsBtn && ui2.doubleCoinsBtn.disabled) {
+        ui2.doubleCoinsBtn.textContent = t('doubleCoinsClaimed');
+      }
     }
 
     let careerTab = 'career';
@@ -2841,6 +3009,10 @@ textarea, input { -webkit-user-select: text; user-select: text; }
     }
 
     let gameMode = 'stage'; // 'stage' | 'daily' | 'endless'
+    let gamePaused = false;
+    let racesCompletedCount = 0;
+    let lastRaceCoinsEarned = 0;
+    let lastRaceDoubled = false;
     let endlessTimeLeft = 30;
     let endlessCorrect = 0;
     let ghostRec = [];
@@ -3182,6 +3354,14 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       setGear(activeGear >= 3 ? 1 : activeGear + 1, true);
     }
 
+    function startRaceWithAdCheck(stageId = selectedStageId, mode = 'stage') {
+      if (racesCompletedCount > 0 && racesCompletedCount % 2 === 0) {
+        PlatformSDK.requestMidgameAd(() => startRace(stageId, mode));
+      } else {
+        startRace(stageId, mode);
+      }
+    }
+
     function startRace(stageId = selectedStageId, mode = 'stage') {
       SoundFX.unlock();
       SoundFX.click();
@@ -3190,6 +3370,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       PlatformSDK.onGameStart();
 
       gameMode = mode;
+      gamePaused = false;
+      ui2.pauseModal.classList.remove('active');
       if (mode === 'daily') {
         currentStage = STAGES[getDailyStageId() - 1];
       } else if (mode === 'endless') {
@@ -3469,6 +3651,10 @@ textarea, input { -webkit-user-select: text; user-select: text; }
      * 8. SIMULATION & PHYSICS UPDATE
      * ========================================================================= */
     function update(dt) {
+      if (gamePaused) {
+        SoundFX.updateEngine(0, false);
+        return;
+      }
       if (gameState === 'menu') {
         menuBgScroll += dt * 42;
         return;
@@ -3762,9 +3948,18 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       checkAchievements({ perfect: isCleared && accuracy === 100 && player.totalAnswered >= 8 });
       saveProgress();
 
+      racesCompletedCount++;
+      lastRaceCoinsEarned = coinsEarned;
+      lastRaceDoubled = false;
+      if (ui2.doubleCoinsBtn) {
+        ui2.doubleCoinsBtn.disabled = false;
+        ui2.doubleCoinsBtn.textContent = t('doubleCoinsBtn');
+        ui2.doubleCoinsBtn.classList.toggle('hidden', coinsEarned <= 0);
+      }
       const score = Math.round((5 - Math.min(4, playerRank)) * 1000 + player.correctCount * 120 + accuracy * 10 + topSpeedRounded * 3);
       SoundFX.finish(showVictoryCelebration);
       PlatformSDK.onGameOver(score, playerRank);
+      if (isCleared) PlatformSDK.onHappyTime();
 
       // Banner feedback (10-Stage Championship Unlock)
       ui.resBannerMsg.className = 'result-banner-msg ' + (isGrandChampionWin ? 'champion' : isCleared ? 'cleared' : 'failed');
@@ -3852,21 +4047,21 @@ textarea, input { -webkit-user-select: text; user-select: text; }
         nextBtn.type = 'button';
         nextBtn.className = 'btn-primary';
         nextBtn.textContent = t('nextStageBtn', currentStage.id + 1);
-        nextBtn.addEventListener('click', () => startRace(currentStage.id + 1));
+        nextBtn.addEventListener('click', () => startRaceWithAdCheck(currentStage.id + 1));
         ui.resultActions.appendChild(nextBtn);
 
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'btn-secondary';
         retryBtn.textContent = t('retryBtn');
-        retryBtn.addEventListener('click', () => startRace(currentStage.id, gameMode));
+        retryBtn.addEventListener('click', () => startRaceWithAdCheck(currentStage.id, gameMode));
         ui.resultActions.appendChild(retryBtn);
       } else {
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'btn-primary';
         retryBtn.textContent = isGrandChampionWin ? t('replay10Btn') : t('retryBtn');
-        retryBtn.addEventListener('click', () => startRace(currentStage.id, gameMode));
+        retryBtn.addEventListener('click', () => startRaceWithAdCheck(currentStage.id, gameMode));
         ui.resultActions.appendChild(retryBtn);
       }
 
@@ -3933,10 +4128,19 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       checkAchievements();
       saveProgress();
 
+      racesCompletedCount++;
+      lastRaceCoinsEarned = coinsEarned;
+      lastRaceDoubled = false;
+      if (ui2.doubleCoinsBtn) {
+        ui2.doubleCoinsBtn.disabled = false;
+        ui2.doubleCoinsBtn.textContent = t('doubleCoinsBtn');
+        ui2.doubleCoinsBtn.classList.toggle('hidden', coinsEarned <= 0);
+      }
       const prVal = calculateEndlessPercentile(dist);
       const prStr = prVal.toFixed(1);
       SoundFX.finish(dist >= 1500);
       PlatformSDK.onGameOver(dist, 1);
+      if (newBest || dist >= 1500) PlatformSDK.onHappyTime();
 
       ui.resBannerMsg.className = 'result-banner-msg ' + (newBest ? 'champion' : 'cleared');
       ui.resBannerMsg.textContent = t('endlessEnd', dist, newBest);
@@ -3976,7 +4180,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
         b.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); stopCelebration(); fn(); });
         ui.resultActions.appendChild(b);
       };
-      mk(t('retryBtn'), 'btn-primary', () => startRace(0, 'endless'));
+      mk(t('retryBtn'), 'btn-primary', () => startRaceWithAdCheck(0, 'endless'));
       mk(t('garageUpgradeBtn'), 'btn-secondary', () => { gameState = 'menu'; player = null; renderGarage(); showScreen('garage'); });
       mk(t('stagesBtn'), 'btn-secondary', () => { gameState = 'menu'; player = null; renderStageSelect(); showScreen('stage'); });
 
@@ -4638,12 +4842,17 @@ textarea, input { -webkit-user-select: text; user-select: text; }
       applyLanguage();
     });
 
-    ui.muteBtn.addEventListener('click', () => {
-      SoundFX.unlock();
-      const isMuted = SoundFX.toggleMute();
+    function syncMuteButtonUI() {
+      const isMuted = SoundFX.isMuted();
       ui.muteBtn.textContent = isMuted ? '🔇' : '🔊';
       ui.muteBtn.title = isMuted ? 'Sound OFF (Click to Unmute & Test)' : 'Sound ON (Click to Mute)';
       ui.muteBtn.setAttribute('aria-label', ui.muteBtn.title);
+    }
+
+    ui.muteBtn.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.toggleMute();
+      syncMuteButtonUI();
     });
 
     ui.gearBtns.forEach((btn) => {
@@ -4727,8 +4936,56 @@ textarea, input { -webkit-user-select: text; user-select: text; }
     ui2.careerModal.addEventListener('click', (e) => { if (e.target === ui2.careerModal) closeCareer(); });
     ui2.tabCareer.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); careerTab = 'career'; renderCareer(); });
     ui2.tabTrophy.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); careerTab = 'trophy'; renderCareer(); });
+    function openPauseModal() {
+      if (gameState !== 'racing' && gameState !== 'countdown') return;
+      gamePaused = true;
+      SoundFX.updateEngine(0, false);
+      ui2.pauseModal.classList.add('active');
+    }
+    function resumeFromPause() {
+      gamePaused = false;
+      ui2.pauseModal.classList.remove('active');
+    }
+    function exitRaceToMenu() {
+      gamePaused = false;
+      ui2.pauseModal.classList.remove('active');
+      SoundFX.updateEngine(0, false);
+      PlatformSDK.onGameplayStop();
+      stopCelebration();
+      gameState = 'menu';
+      player = null;
+      renderStageSelect();
+      showScreen('stage');
+    }
+    ui2.pauseBtn.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); openPauseModal(); });
+    ui2.pauseResume.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); resumeFromPause(); });
+    ui2.pauseMenu.addEventListener('click', () => { SoundFX.unlock(); SoundFX.click(); exitRaceToMenu(); });
+
+    ui2.doubleCoinsBtn.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      if (lastRaceDoubled || lastRaceCoinsEarned <= 0) return;
+      PlatformSDK.onWatchRewardAd((rewarded) => {
+        if (rewarded && !lastRaceDoubled) {
+          lastRaceDoubled = true;
+          progress.coins += lastRaceCoinsEarned;
+          saveProgress();
+          ui.resCoinsEarned.textContent = t('coinsEarned', lastRaceCoinsEarned * 2, progress.coins.toLocaleString());
+          ui2.doubleCoinsBtn.disabled = true;
+          ui2.doubleCoinsBtn.textContent = t('doubleCoinsClaimed');
+          SoundFX.unlockSound();
+          spawnCoinBurst(28);
+        }
+      });
+    });
+
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { ui.nameModal.classList.remove('active'); closeCareer(); }
+      if (e.key === 'Escape') {
+        ui.nameModal.classList.remove('active');
+        closeCareer();
+        if (ui2.pauseModal.classList.contains('active')) resumeFromPause();
+        else if (gameState === 'racing' || gameState === 'countdown') openPauseModal();
+      }
     });
     window.addEventListener('pagehide', saveProgress);
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
@@ -4746,6 +5003,7 @@ textarea, input { -webkit-user-select: text; user-select: text; }
     // Frictionless start: lastActivePlayer (or default TurboRacer) is already loaded -> straight to main menu.
     applyLanguage();
     checkAchievements({}, true);
+    PlatformSDK.init();
 
     requestAnimationFrame(gameLoop);
 
