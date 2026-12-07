@@ -811,7 +811,8 @@ textarea, input { -webkit-user-select: text; user-select: text; }
           if (window.CrazyGames && window.CrazyGames.SDK && typeof window.CrazyGames.SDK.init === 'function') {
             await window.CrazyGames.SDK.init();
             const env = window.CrazyGames.SDK.environment;
-            this.cgReady = env !== 'disabled';
+            const inIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+            this.cgReady = env === 'crazygames' || (env === 'local' && inIframe);
             if (this.cgReady) {
               this.syncAudioSettings();
               if (typeof window.CrazyGames.SDK.game?.addSettingsChangeListener === 'function') {
